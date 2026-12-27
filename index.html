@@ -13,16 +13,20 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
-    --bg: #FFFFFF;
-    --card: #F4FAF2;
+    --bg: #F5F8F3;
+    --card: #FFFFFF;
     --primary: #2EAD5C;
     --primary-light: #C8F0D8;
     --text: #1A3319;
     --text-sub: #7A9070;
     --radius-card: 20px;
     --radius-btn: 14px;
-    --shadow: 0 2px 12px rgba(46,173,92,0.10), 0 1px 3px rgba(0,0,0,0.05);
+    --shadow: 0 1px 2px rgba(26,51,25,.04), 0 6px 18px rgba(26,51,25,.07);
+    --shadow-lg: 0 2px 4px rgba(26,51,25,.05), 0 12px 30px rgba(26,51,25,.12);
+    --grad: linear-gradient(145deg,#5CCB84 0%,var(--primary) 100%);
     --nav-h: 80px;
+    --border: rgba(26,51,25,.09);
+    --round: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Noto Sans TC', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { overflow-x: hidden; }
@@ -48,7 +52,7 @@
   .header-text h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; color: var(--text); }
   .header-text p { color: var(--text-sub); font-size: 13px; margin-top: 3px; font-weight: 400; }
   .coin-display { display: flex; align-items: center; gap: 6px; background: #FFFBE8; border: 1.5px solid #F0D870; border-radius: 99px; padding: 6px 14px 6px 10px; cursor: pointer; }
-  .coin-display span { font-size: 16px; font-weight: 700; color: #92680A; letter-spacing: -0.5px; }
+  .coin-display span { font-size: 15px; font-weight: 600; color: #92680A; letter-spacing: -0.5px; }
 
   /* 獎勵 Toast */
   .reward-toast {
@@ -60,8 +64,8 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.25); white-space: nowrap;
   }
   .reward-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .reward-toast-amount { font-size: 16px; font-weight: 800; color: #FFC200; }
-  .reward-toast-reason { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 1px; }
+  .reward-toast-amount { font-size: 15px; font-weight: 600; color: #FFC200; }
+  .reward-toast-reason { font-size: 11.5px; color: rgba(255,255,255,0.7); margin-top: 1px; }
 
   /* 金幣 Modal */
   .coin-modal-overlay {
@@ -78,15 +82,15 @@
   .coin-modal-overlay.open .coin-modal { transform: translateY(0); }
   .coin-modal-handle { width: 36px; height: 4px; background: #DDD; border-radius: 2px; margin: 14px auto 0; }
   .coin-modal-header { text-align: center; padding: 20px 24px 16px; border-bottom: 1px solid #F0EDE8; }
-  .coin-modal-balance { font-size: 48px; font-weight: 800; color: #92680A; letter-spacing: -2px; line-height: 1; }
-  .coin-modal-balance-label { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
+  .coin-modal-balance { font-size: 40px; font-weight: 600; color: #92680A; letter-spacing: -2px; line-height: 1; }
+  .coin-modal-balance-label { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
   .coin-modal-section { padding: 18px 20px 4px; }
-  .coin-modal-section-title { font-size: 12px; font-weight: 700; color: var(--text-sub); letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 10px; }
+  .coin-modal-section-title { font-size: 11px; font-weight: 600; color: var(--text-sub); letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 10px; }
   .earn-rule-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: rgba(0,0,0,0.03); border-radius: 10px; margin-bottom: 5px; }
   .earn-rule-left { font-size: 12px; color: rgba(0,0,0,0.45); flex: 1; }
   .earn-rule-label { font-weight: 600; color: rgba(0,0,0,0.55); }
   .earn-rule-sub { font-size: 11px; color: rgba(0,0,0,0.35); margin-top: 2px; }
-  .earn-rule-amount { font-size: 13px; font-weight: 700; color: rgba(146,104,10,0.6); white-space: nowrap; margin-left: 12px; }
+  .earn-rule-amount { font-size: 12.5px; font-weight: 600; color: rgba(146,104,10,0.6); white-space: nowrap; margin-left: 12px; }
 
   /* 首頁自由計時按鈕 */
   .free-timer-fab {
@@ -111,14 +115,14 @@
   }
   .ft-modal-overlay.open .ft-modal { transform: translateY(0); }
   .ft-modal-handle { width: 36px; height: 4px; background: #DDD; border-radius: 2px; margin: 14px auto 12px; }
-  .ft-modal-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; text-align: center; }
+  .ft-modal-title { font-size: 17px; font-weight: 500; color: var(--text); margin-bottom: 16px; text-align: center; }
 
   /* 金幣 Modal Tabs */
   .coin-modal-tabs {
     display: flex; gap: 0; border-bottom: 1px solid #F0EDE8; padding: 0 20px; margin-top: 4px;
   }
   .coin-modal-tab {
-    flex: 1; padding: 12px 0; font-size: 14px; font-weight: 600;
+    flex: 1; padding: 12px 0; font-size: 12.5px; font-weight: 500;
     color: var(--text-sub); background: none; border: none; cursor: pointer;
     border-bottom: 2.5px solid transparent; margin-bottom: -1px; font-family: inherit;
     transition: color 0.15s, border-color 0.15s;
@@ -131,13 +135,13 @@
   .free-timer-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .free-timer-tag {
     padding: 6px 14px; border-radius: 99px; background: rgba(0,0,0,0.06);
-    font-size: 13px; font-weight: 600; color: rgba(0,0,0,0.55);
+    font-size: 12px; font-weight: 500; color: rgba(0,0,0,0.55);
     cursor: pointer; user-select: none; transition: background 0.15s, color 0.15s;
   }
   .free-timer-tag.selected { background: #2EAD5C; color: white; }
   .free-timer-tag-add {
     padding: 6px 14px; border-radius: 99px;
-    border: 1.5px dashed rgba(0,0,0,0.2); font-size: 13px;
+    border: 1.5px dashed rgba(0,0,0,0.2); font-size: 12px;
     color: rgba(0,0,0,0.35); cursor: pointer;
   }
   .free-timer-input {
@@ -148,7 +152,7 @@
   }
   .free-timer-start-btn {
     width: 100%; padding: 13px; background: #2EAD5C; color: white;
-    border: none; border-radius: 14px; font-size: 15px; font-weight: 700;
+    border: none; border-radius: 14px; font-size: 14px; font-weight: 600;
     cursor: pointer; font-family: inherit;
   }
 
@@ -161,8 +165,8 @@
   .shop-item-card.affordable { border-color: #FFC200; background: #FFFDF0; }
   .shop-item-card.bought { opacity: 0.7; }
   .shop-item-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .shop-item-name { font-size: 16px; font-weight: 700; color: var(--text); flex: 1; }
-  .shop-item-price { font-size: 14px; font-weight: 800; color: #92680A; white-space: nowrap; margin-left: 8px; }
+  .shop-item-name { font-size: 15px; font-weight: 500; color: var(--text); flex: 1; }
+  .shop-item-price { font-size: 13px; font-weight: 600; color: #92680A; white-space: nowrap; margin-left: 8px; }
   .shop-item-util-btns { display: flex; gap: 4px; align-items: center; margin-left: 8px; }
   .shop-btn-util {
     padding: 4px 10px; border-radius: 99px; border: none;
@@ -171,17 +175,17 @@
   .shop-btn-util.edit { background: rgba(46,173,92,0.1); color: var(--primary); }
   .shop-btn-util.delete { background: rgba(0,0,0,0.06); color: var(--text-sub); }
   .shop-item-badges { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
-  .shop-badge { font-size: 11px; padding: 3px 9px; border-radius: 99px; font-weight: 600; }
+  .shop-badge { white-space: nowrap; font-size: 11px; padding: 3px 9px; border-radius: 99px; font-weight: 600; }
   .shop-badge.can-buy { background: #FFC200; color: #6B4A00; }
   .shop-badge.bought-badge { background: rgba(46,173,92,0.15); color: var(--primary); }
   .shop-item-progress { margin-top: 8px; }
   .shop-item-progress-track { height: 4px; background: rgba(255,194,0,0.15); border-radius: 99px; overflow: hidden; }
   .shop-item-progress-fill { height: 100%; background: #FFC200; border-radius: 99px; transition: width 0.4s; }
   .shop-item-actions { margin-top: 12px; }
-  .shop-btn { width: 100%; padding: 13px 0; border-radius: 99px; border: none; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: block; }
+  .shop-btn { width: 100%; padding: 13px 0; border-radius: 99px; border: none; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: block; }
   .shop-btn.buy { background: #FFC200; color: #6B4A00; }
   .shop-btn.buy:active { opacity: 0.85; }
-  .add-shop-btn { width: 100%; padding: 14px; background: rgba(46,173,92,0.08); border: 2px dashed rgba(46,173,92,0.3); border-radius: 14px; color: var(--primary); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 4px; }
+  .add-shop-btn { width: 100%; padding: 14px; background: rgba(46,173,92,0.08); border: 2px dashed rgba(46,173,92,0.3); border-radius: 14px; color: var(--primary); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 4px; }
 
   /* 新增商品 Modal */
   .add-shop-overlay {
@@ -198,9 +202,9 @@
   }
   .add-shop-overlay.open .add-shop-dialog { transform: scale(1) translateY(0); }
   .add-shop-icon { font-size: 36px; text-align: center; margin-bottom: 6px; }
-  .add-shop-title { font-size: 20px; font-weight: 800; color: var(--text); text-align: center; margin-bottom: 24px; }
+  .add-shop-title { font-size: 17px; font-weight: 600; color: var(--text); text-align: center; margin-bottom: 24px; }
   .add-shop-field { margin-bottom: 16px; }
-  .add-shop-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); letter-spacing: 0.4px; margin-bottom: 7px; text-transform: uppercase; }
+  .add-shop-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-sub); letter-spacing: 0.4px; margin-bottom: 7px; text-transform: uppercase; }
   .add-shop-input {
     width: 100%; padding: 13px 16px; border-radius: 12px; box-sizing: border-box;
     border: 2px solid #F0EDE8; background: #FAFAFA; font-family: inherit;
@@ -211,8 +215,8 @@
   .add-shop-price-wrap .add-shop-input { padding-right: 40px; }
   .add-shop-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text-sub); font-weight: 600; pointer-events: none; }
   .add-shop-actions { display: flex; gap: 10px; margin-top: 8px; }
-  .add-shop-cancel { flex: 1; padding: 13px; border-radius: 12px; border: none; background: #F5F2EE; color: var(--text-sub); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .add-shop-confirm { flex: 2; padding: 13px; border-radius: 12px; border: none; background: #FFC200; color: #6B4A00; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .add-shop-cancel { flex: 1; padding: 13px; border-radius: 12px; border: none; background: #F5F2EE; color: var(--text-sub); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .add-shop-confirm { flex: 2; padding: 13px; border-radius: 12px; border: none; background: #FFC200; color: #6B4A00; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 
   /* 待領取通知 Modal */
   .pending-modal-overlay {
@@ -227,11 +231,11 @@
     transform: scale(0.9); transition: transform 0.3s;
   }
   .pending-modal-overlay.open .pending-modal { transform: scale(1); }
-  .pending-modal-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 16px; text-align: center; }
+  .pending-modal-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 16px; text-align: center; }
   .pending-notif-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #FFFBE8; border-radius: 12px; margin-bottom: 8px; }
   .pending-notif-reason { font-size: 13px; color: var(--text); font-weight: 500; flex: 1; }
-  .pending-notif-amount { font-size: 16px; font-weight: 800; color: #92680A; margin-left: 12px; }
-  .pending-modal-close { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 99px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .pending-notif-amount { font-size: 15px; font-weight: 600; color: #92680A; margin-left: 12px; }
+  .pending-modal-close { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 8px; }
 
   /* 金幣獎勵畫面 */
   .coin-reward-overlay {
@@ -250,10 +254,10 @@
   @keyframes rewardPop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .coin-reward-img { width: 80px; height: 80px; animation: coinSpin 0.6s ease; }
   @keyframes coinSpin { 0% { transform: rotateY(0deg) scale(0.5); } 100% { transform: rotateY(360deg) scale(1); } }
-  .coin-reward-earned { font-size: 48px; font-weight: 800; color: #92680A; letter-spacing: -2px; }
-  .coin-reward-label { font-size: 14px; color: var(--text-sub); }
-  .coin-reward-total { font-size: 15px; font-weight: 600; color: var(--text); }
-  .coin-reward-close { margin-top: 8px; padding: 12px 36px; background: var(--primary); color: white; border: none; border-radius: 99px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .coin-reward-earned { font-size: 44px; font-weight: 600; color: #92680A; letter-spacing: -2px; }
+  .coin-reward-label { font-size: 12px; color: var(--text-sub); }
+  .coin-reward-total { font-size: 14px; font-weight: 500; color: var(--text); }
+  .coin-reward-close { margin-top: 8px; padding: 12px 36px; background: var(--primary); color: white; border: none; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
   /* fallback for pages without header-text wrapper */
   .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; }
   .header p { color: var(--text-sub); font-size: 13px; margin-top: 3px; }
@@ -299,7 +303,7 @@
 
   /* ===== TODAY PAGE ===== */
   .progress-bar-wrap { margin: 0 16px 12px; }
-  .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-sub); margin-bottom: 8px; font-weight: 500; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 8px; font-weight: 500; }
   .progress-bar { height: 7px; background: rgba(255,194,0,0.12); border-radius: 99px; overflow: hidden; }
   .progress-fill { height: 100%; background: #FFC200; border-radius: 99px; transition: width 0.4s ease, background-color 0.4s ease; }
 
@@ -338,7 +342,7 @@
     display: flex; align-items: center; gap: 8px;
     padding: 0 4px; margin-bottom: 8px;
   }
-  .chain-label { font-size: 11px; font-weight: 700; color: var(--text-sub); letter-spacing: 0.8px; text-transform: uppercase; }
+  .chain-label { font-size: 11px; font-weight: 600; color: var(--text-sub); letter-spacing: 0.8px; text-transform: uppercase; }
   .chain-line { flex: 1; height: 1px; background: #C8F0D8; }
 
   .habit-card {
@@ -370,7 +374,7 @@
 
   /* Habit settings modal */
   .settings-label {
-    font-size: 11px; font-weight: 700; color: var(--text-sub);
+    font-size: 11px; font-weight: 600; color: var(--text-sub);
     letter-spacing: 0.6px; text-transform: uppercase;
     margin: 18px 0 8px;
   }
@@ -384,7 +388,7 @@
   .day-preset-btn {
     flex: 1; padding: 9px 4px; border-radius: 10px; border: none;
     background: var(--bg); color: var(--text-sub);
-    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
     transition: all 0.15s;
   }
   .day-preset-btn.active { background: var(--primary-light); color: var(--primary); }
@@ -392,7 +396,7 @@
   .day-toggle {
     flex: 1; padding: 8px 2px; border-radius: 9px; border: none;
     background: var(--bg); color: var(--text-sub);
-    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
     transition: all 0.15s;
   }
   .day-toggle.on { background: var(--primary-light); color: var(--primary); }
@@ -409,15 +413,15 @@
   .pause-row { display: flex; align-items: center; }
   .pause-toggle-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .pause-toggle-wrap input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
-  .pause-toggle-label { font-size: 15px; font-weight: 500; color: var(--text); }
+  .pause-toggle-label { font-size: 14px; font-weight: 500; color: var(--text); }
   .habit-color-dot {
     display: inline-block; width: 9px; height: 9px; border-radius: 50%;
     margin-right: 7px; flex-shrink: 0; vertical-align: middle; margin-bottom: 1px;
   }
 
-  .habit-name { font-size: 15px; font-weight: 500; flex: 1; line-height: 1.3; }
+  .habit-name { font-size: 14.5px; font-weight: 500; flex: 1; line-height: 1.3; }
   .habit-elapsed-tag {
-    font-size: 12px; font-weight: 700; color: var(--hc-accent, var(--primary));
+    font-size: 12px; font-weight: 600; color: var(--hc-accent, var(--primary));
     opacity: 0.75; margin-right: 8px; letter-spacing: -0.3px; flex-shrink: 0;
   }
   .habit-target-tag {
@@ -437,7 +441,7 @@
   .chain-complete-banner {
     background: var(--primary); color: white;
     border-radius: var(--radius-card); padding: 12px 18px;
-    text-align: center; font-weight: 700; font-size: 14px;
+    text-align: center; font-weight: 600; font-size: 13px;
     margin-bottom: 8px;
     animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
     display: none;
@@ -466,8 +470,8 @@
     flex: 1; background: var(--card); border-radius: var(--radius-card);
     box-shadow: var(--shadow); padding: 14px 10px; text-align: center;
   }
-  .stats-mini-num { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.1; }
-  .stats-mini-label { font-size: 10px; color: var(--text-sub); margin-top: 4px; line-height: 1.4; }
+  .stats-mini-num { font-size: 22px; font-weight: 600; color: var(--primary); line-height: 1.1; }
+  .stats-mini-label { font-size: 10.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.4; }
 
   .stat-habit-card {
     margin: 0 16px 14px; background: var(--card);
@@ -477,7 +481,7 @@
   }
   .stat-habit-card.today-pending { border-left-color: #FFC200; }
   .stat-habit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .stat-habit-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; margin-right: 8px; }
+  .stat-habit-name { font-size: 14.5px; font-weight: 600; color: var(--text); flex: 1; margin-right: 8px; }
   .stat-today-badge {
     font-size: 10px; padding: 3px 8px; border-radius: 99px; white-space: nowrap;
     background: rgba(255,194,0,0.15); color: #9A6E00; font-weight: 600;
@@ -490,14 +494,14 @@
   }
   .stat-streak-block { flex: 1; text-align: center; }
   .stat-streak-divider { width: 1px; height: 36px; background: rgba(46,173,92,0.2); flex-shrink: 0; }
-  .stat-streak-num { font-size: 30px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .stat-streak-num { font-size: 26px; font-weight: 600; color: var(--primary); line-height: 1; }
   .stat-streak-num.best { color: #FFC200; }
   .stat-streak-label { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
 
   .stat-milestone-wrap { margin-bottom: 14px; }
   .stat-milestone-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
-  .stat-milestone-label { font-size: 12px; font-weight: 600; color: var(--text-sub); }
-  .stat-milestone-remaining { font-size: 12px; color: #B8860B; font-weight: 700; }
+  .stat-milestone-label { font-size: 11.5px; font-weight: 500; color: var(--text-sub); }
+  .stat-milestone-remaining { font-size: 11.5px; color: #B8860B; font-weight: 600; }
   .stat-milestone-track { height: 6px; background: rgba(255,194,0,0.15); border-radius: 99px; overflow: hidden; }
   .stat-milestone-fill { height: 100%; background: #FFC200; border-radius: 99px; transition: width 0.5s ease; }
 
@@ -571,10 +575,10 @@
   }
   .chain-drag-handle {
     width: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-    color: rgba(255,255,255,0.55); cursor: grab; touch-action: none; padding: 4px 0;
+    color: rgba(255,255,255,0.55); cursor: grab; touch-action: pan-y; -webkit-touch-callout: none; padding: 4px 0;
   }
   .chain-drag-handle:active { cursor: grabbing; color: white; }
-  .chain-section-name { color: white; font-size: 14px; font-weight: 700; flex: 1; }
+  .chain-section-name { color: white; font-size: 14px; font-weight: 600; flex: 1; }
   .chain-section-hint { color: rgba(255,255,255,0.7); font-size: 11px; }
 
   /* Drop zone for chain */
@@ -593,7 +597,7 @@
     display: flex; align-items: center; gap: 8px;
     padding: 8px 4px; margin-bottom: 4px;
   }
-  .standalone-label { font-size: 12px; font-weight: 700; color: var(--text-sub); letter-spacing: 0.5px; }
+  .standalone-label { font-size: 11px; font-weight: 600; color: var(--text-sub); letter-spacing: 0.5px; }
   .standalone-line { flex: 1; height: 1px; background: #C8DCBF; }
 
   /* Chain management bar */
@@ -630,14 +634,14 @@
   /* Drag handle */
   .drag-handle {
     width: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-    color: #C4B8B0; padding: 4px 0; cursor: grab; touch-action: none;
+    color: #C4B8B0; padding: 4px 0; cursor: grab; touch-action: pan-y; -webkit-touch-callout: none;
     align-self: stretch;
   }
   .drag-handle:active { cursor: grabbing; color: var(--primary); }
 
   .manage-item-body { flex: 1; min-width: 0; }
   .manage-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .manage-item-name { font-size: 15px; font-weight: 500; flex: 1; padding-top: 2px; }
+  .manage-item-name { font-size: 14.5px; font-weight: 500; flex: 1; padding-top: 2px; }
   .tappable-name { cursor: pointer; border-bottom: 1.5px dashed #B0D4B8; display: inline; padding-bottom: 1px; }
   .manage-item-chain { font-size: 11px; color: var(--primary); background: var(--primary-light); padding: 3px 8px; border-radius: 99px; margin-top: 6px; display: inline-block; }
   .manage-btns { display: flex; gap: 6px; flex-shrink: 0; }
@@ -655,14 +659,15 @@
 
   /* Ghost element while dragging */
   .drag-ghost {
-    position: fixed; pointer-events: none; z-index: 999;
-    background: white; border-radius: var(--radius-card);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-    opacity: 0.95; transform: rotate(1.5deg) scale(1.02);
-    transition: transform 0.1s;
-    padding: 14px 18px; font-size: 15px; font-weight: 500;
-    color: var(--text); max-width: 320px;
+    position: fixed; pointer-events: none; z-index: 999; margin: 0 !important; box-sizing: border-box;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important; opacity: 0.95 !important;
+    transform: rotate(1.5deg) scale(1.02); animation: ghostLift .16s ease-out both;
   }
+  @keyframes ghostLift { from { transform: rotate(0) scale(.97); } to { transform: rotate(1.5deg) scale(1.02); } }
+  /* 放手：分身滑進新位置 */
+  .drag-ghost.drop { animation: none; transform: none; transition: top .2s cubic-bezier(.25,.8,.3,1), left .2s cubic-bezier(.25,.8,.3,1), width .2s, transform .2s; }
+  .drag-source { opacity: .25 !important; }
+  .drag-source.drop { opacity: 0 !important; transition: none; }
 
 
   /* Add new habit */
@@ -680,7 +685,7 @@
   .btn-primary {
     padding: 14px 20px; border-radius: var(--radius-btn); border: none;
     background: var(--primary); color: white; font-family: inherit;
-    font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
     transition: opacity 0.2s;
   }
   .btn-primary:active { opacity: 0.85; }
@@ -707,36 +712,33 @@
     transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.34,1.2,0.64,1);
   }
   .modal-overlay.open .modal { transform: translateY(0); }
-  .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .modal-title { font-size: 17px; font-weight: 600; margin-bottom: 16px; }
   .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
   .btn-cancel {
     flex: 1; padding: 14px; border-radius: var(--radius-btn); border: none;
     background: var(--bg); color: var(--text-sub); font-family: inherit;
-    font-size: 15px; font-weight: 500; cursor: pointer;
+    font-size: 14px; font-weight: 500; cursor: pointer;
   }
   .btn-confirm {
     flex: 1; padding: 14px; border-radius: var(--radius-btn); border: none;
     background: var(--primary); color: white; font-family: inherit;
-    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-size: 14px; font-weight: 600; cursor: pointer;
   }
 
   /* Section scroll */
   .scroll-area { flex: 1; overflow-y: auto; padding-top: 8px; padding-bottom: 16px; }
   .scroll-area::-webkit-scrollbar { display: none; }
 
-  /* Today date display */
-  .today-date { font-size: 14px; color: var(--text-sub); margin-top: 4px; }
-
   /* Empty state */
-  .empty-state { text-align: center; padding: 48px 24px; color: var(--text-sub); font-size: 15px; }
-  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state { text-align: center; padding: 48px 24px; color: var(--text-sub); font-size: 13px; }
+  .empty-icon { font-size: 40px; color: var(--primary); opacity: .7; margin-bottom: 12px; }
 
   /* ===== BACKUP PAGE ===== */
   /* ===== SETTINGS LIST LAYOUT ===== */
   .settings-scroll { padding: 8px 16px 24px; }
   .settings-section { margin-bottom: 28px; }
   .settings-section-label {
-    font-size: 13px; font-weight: 600; color: var(--text-sub);
+    font-size: 11px; font-weight: 600; color: var(--text-sub);
     margin-bottom: 8px; padding-left: 4px; letter-spacing: 0.3px;
   }
   .settings-group {
@@ -766,16 +768,16 @@
   .icon-red    { background: #FDECEA; color: #E53935; }
   .settings-row-body { flex: 1; min-width: 0; }
   .settings-row-title {
-    font-size: 15px; font-weight: 600; color: var(--text);
+    font-size: 14px; font-weight: 500; color: var(--text);
     line-height: 1.3;
   }
   .settings-row-title.danger { color: #E53935; }
   .settings-row-sub {
-    font-size: 13px; color: var(--text-sub); margin-top: 1px; line-height: 1.4;
+    font-size: 11.5px; color: var(--text-sub); margin-top: 1px; line-height: 1.4;
   }
   .settings-row-chevron { color: #C0C0C0; flex-shrink: 0; }
   .settings-row-value {
-    font-size: 13px; color: var(--text-sub); flex-shrink: 0;
+    font-size: 12px; color: var(--text-sub); flex-shrink: 0;
   }
   /* Add modal tabs */
   .add-tabs {
@@ -784,7 +786,7 @@
   }
   .add-tab {
     flex: 1; padding: 8px; border: none; border-radius: 9px;
-    font-family: inherit; font-size: 14px; font-weight: 600;
+    font-family: inherit; font-size: 12.5px; font-weight: 500;
     cursor: pointer; transition: all 0.2s;
     background: transparent; color: var(--text-sub);
   }
@@ -828,8 +830,8 @@
     display: flex; flex-direction: column; align-items: center;
     gap: 20px; padding: 40px 24px; width: 100%; max-width: 360px;
   }
-  .timer-subtitle { font-size: 13px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
-  .timer-habit-name { font-size: 22px; font-weight: 700; color: white; text-align: center; line-height: 1.3; }
+  .timer-subtitle { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+  .timer-habit-name { font-size: 18px; font-weight: 600; color: white; text-align: center; line-height: 1.3; }
   .timer-ring-wrap { position: relative; width: 220px; height: 220px; }
   .timer-ring { width: 220px; height: 220px; transform: rotate(-90deg); }
   .timer-ring-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 10; }
@@ -840,26 +842,26 @@
   }
   .timer-display {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    font-size: 56px; font-weight: 700; color: white;
+    font-size: 52px; font-weight: 600; color: white;
     font-variant-numeric: tabular-nums; letter-spacing: -2px;
   }
-  .timer-hint { font-size: 14px; color: rgba(255,255,255,0.4); text-align: center; }
+  .timer-hint { font-size: 13px; color: rgba(255,255,255,0.4); text-align: center; }
   .timer-btns { display: flex; gap: 12px; width: 100%; margin-top: 8px; }
   .timer-btn-cancel {
     flex: 1; padding: 16px; border-radius: 16px; border: none;
     background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55);
-    font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
   }
   .timer-btn-main {
     flex: 2; padding: 16px; border-radius: 16px; border: none;
     background: #2EAD5C; color: white;
-    font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
     transition: opacity 0.2s;
   }
   .timer-btn-main:active { opacity: 0.85; }
   .timer-btn-early {
     background: none; border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.45);
-    font-family: inherit; font-size: 14px; padding: 10px 24px; border-radius: 99px;
+    font-family: inherit; font-size: 13px; padding: 10px 24px; border-radius: 99px;
     cursor: pointer; transition: all 0.2s;
   }
   .timer-btn-early:active { border-color: rgba(255,255,255,0.5); color: rgba(255,255,255,0.7); }
@@ -890,12 +892,12 @@
     width: 32px; height: 32px; border-radius: 50%; border: none;
     background: var(--card); color: var(--text); font-size: 16px; cursor: pointer;
   }
-  .today-cal-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .today-cal-title { font-size: 15px; font-weight: 600; color: var(--text); }
   .today-cal-grid {
     display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0;
   }
   .today-cal-dow {
-    font-size: 11px; color: var(--text-sub); text-align: center; padding-bottom: 6px; font-weight: 500;
+    font-size: 10.5px; color: var(--text-sub); text-align: center; padding-bottom: 6px; font-weight: 500;
   }
   .today-cal-day {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -920,13 +922,13 @@
     border-radius: 50%; transition: background 0.15s;
   }
   .date-nav-btn:active { background: var(--card); }
-  .today-date { cursor: pointer; user-select: none; font-size: 14px; font-weight: 600; color: var(--text-sub); }
-  .today-date::after { content: ' ▾'; font-size: 10px; color: var(--text-sub); }
+  .today-date { cursor: pointer; user-select: none; font-size: 13.5px; font-weight: 600; color: var(--text-sub); }
+  .today-date::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 
   .backup-toast {
     position: fixed; bottom: calc(var(--nav-h) + 16px); left: 50%; transform: translateX(-50%);
     background: #2C1A0E; color: white; padding: 12px 22px; border-radius: 99px;
-    font-size: 14px; font-weight: 500; z-index: 300;
+    font-size: 13px; font-weight: 500; z-index: 300;
     opacity: 0; pointer-events: none;
     transition: opacity 0.3s;
     white-space: nowrap;
@@ -943,12 +945,12 @@
   }
   .btn-confirm-full {
     width: 100%; padding: 16px; border-radius: var(--radius-btn);
-    font-size: 16px; font-weight: 700; margin-bottom: 8px;
+    font-size: 15px; font-weight: 600; margin-bottom: 8px;
     display: block;
   }
   .btn-add-cancel {
     width: 100%; padding: 10px; border: none; background: none;
-    color: var(--text-sub); font-family: inherit; font-size: 14px;
+    color: var(--text-sub); font-family: inherit; font-size: 13px;
     cursor: pointer; display: block; text-align: center;
   }
   .add-type-row { display: flex; gap: 6px; margin-bottom: 16px; justify-content: flex-start; }
@@ -965,14 +967,14 @@
   /* Checklist items editor in settings */
   .cl-items-list { margin: 8px 0; }
   .cl-item-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-  .cl-item-label { flex: 1; font-size: 14px; color: var(--text); background: white; padding: 10px 12px; border-radius: 10px; line-height: 1.4; word-break: break-all; cursor: pointer; }
+  .cl-item-label { flex: 1; font-size: 13.5px; color: var(--text); background: white; padding: 10px 12px; border-radius: 10px; line-height: 1.4; word-break: break-all; cursor: pointer; }
   .cl-item-edit-input { flex: 1; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--primary); outline: none; font-family: inherit; color: var(--text); }
   .cl-item-move-btn { width: 28px; height: 28px; border-radius: 8px; border: none; background: var(--primary-light); color: var(--primary); font-size: 14px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .cl-item-move-btn:disabled { opacity: 0.25; cursor: default; }
   .cl-item-del-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: #FFE5E5; color: #C62828; font-size: 18px; line-height: 1; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .cl-add-row { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
   .cl-add-input { width: 100%; }
-  .cl-add-confirm-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: var(--radius-btn); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .cl-add-confirm-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: var(--radius-btn); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
   /* Checklist execution modal */
   .cl-exec-overlay {
@@ -990,19 +992,19 @@
   }
   .cl-exec-overlay.open .cl-exec-modal { transform: translateY(0); }
   .cl-exec-header { margin-bottom: 20px; }
-  .cl-exec-title { font-size: 20px; font-weight: 800; color: var(--text); }
-  .cl-exec-progress { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
+  .cl-exec-title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .cl-exec-progress { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
   .cl-exec-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--primary-light); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .cl-exec-item:last-of-type { border-bottom: none; }
   .cl-exec-check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #C0DCC0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1); margin-top: 1px; }
   .cl-exec-check.checked { background: var(--primary); border-color: var(--primary); }
   .cl-exec-check svg { opacity: 0; transform: scale(0); transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1); }
   .cl-exec-check.checked svg { opacity: 1; transform: scale(1); }
-  .cl-exec-text { font-size: 15px; color: var(--text); line-height: 1.5; flex: 1; transition: color 0.2s; }
+  .cl-exec-text { font-size: 14px; color: var(--text); line-height: 1.5; flex: 1; transition: color 0.2s; }
   .cl-exec-text.checked { text-decoration: line-through; color: var(--text-sub); }
   .cl-exec-actions { margin-top: 24px; display: flex; gap: 10px; }
-  .cl-exec-cancel-btn { padding: 14px 0; flex: 0 0 72px; background: transparent; color: var(--text-sub); border: 1.5px solid #D9E9D9; border-radius: var(--radius-btn); font-size: 15px; font-family: inherit; cursor: pointer; }
-  .cl-exec-done-btn { flex: 1; padding: 14px; background: #C8F0D8; color: #7AAF8A; border: none; border-radius: var(--radius-btn); font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+  .cl-exec-cancel-btn { padding: 14px 0; flex: 0 0 72px; background: transparent; color: var(--text-sub); border: 1.5px solid #D9E9D9; border-radius: var(--radius-btn); font-size: 14px; font-family: inherit; cursor: pointer; }
+  .cl-exec-done-btn { flex: 1; padding: 14px; background: #C8F0D8; color: #7AAF8A; border: none; border-radius: var(--radius-btn); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s; }
   .cl-exec-done-btn.ready { background: var(--primary); color: white; }
 
   /* Checklist badge on habit card */
@@ -1042,6 +1044,76 @@
     background: #F5F8F5; display: none; flex-direction: column;
     align-items: center; justify-content: center; padding: 32px 28px;
   }
+
+  /* ===== 與健身 App 同步的細節（動態、字級、圖示；配色沿用 ProHabs）===== */
+  .ic { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex-shrink: 0; }
+  .coin-display span, .coin-modal-balance, .coin-reward-earned, .reward-toast-amount, .stats-mini-num, .stat-streak-num,
+  .today-cal-day span, .timer-display, #progress-pct, .shop-item-price, .habit-elapsed-tag, .pending-notif-amount {
+    font-family: var(--round); font-variant-numeric: tabular-nums;
+  }
+  /* 淡底色＋純白卡片＋右上角品牌色光暈 */
+  html { background: var(--bg); }
+  body { position: relative; isolation: isolate; }
+  body::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 300px; z-index: -1; pointer-events: none;
+    background: radial-gradient(120% 90% at 100% 12%, rgba(92,203,132,.34) 0%, rgba(92,203,132,.13) 45%, rgba(92,203,132,0) 75%);
+    -webkit-mask-image: linear-gradient(to bottom,transparent 0,#000 72px); mask-image: linear-gradient(to bottom,transparent 0,#000 72px);
+  }
+  .header, .date-nav-bar, .today-cal-panel { background: none; border-bottom: none; }
+  .today-cal-inner { background: var(--card); margin: 4px 16px 20px; padding: 0 12px 12px; border-radius: 16px; box-shadow: var(--shadow); }
+  .today-cal-nav button { background: var(--bg); }
+  .free-timer-fab { background: var(--card); box-shadow: 0 1px 4px rgba(26,51,25,.16); }
+  .modal .text-input, .modal .chain-select { background: var(--bg); box-shadow: none; }
+  .cl-item-label { background: var(--bg); }
+  /* 標題置中小字，把主角讓給內容 */
+  .header { position: relative; flex-direction: column; justify-content: center; min-height: 60px; text-align: center; }
+  .header h1, .header-text h1 { font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+  .header p, .header-text p { font-size: 12px; }
+  #page-today .header { flex-direction: row; justify-content: space-between; }
+  #page-today .header-text { position: absolute; left: 50%; transform: translateX(-50%); }
+
+  /* 導覽列：全圓弧膠囊，選中底色會滑過去 */
+  .bottom-nav { border-radius: 99px; padding: 6px 8px; box-shadow: var(--shadow-lg); }
+  .nav-item { position: relative; z-index: 1; padding: 0; gap: 2px; font-size: 10.5px; transition: color .3s ease; }
+  .nav-icon-wrap, .nav-item.active .nav-icon-wrap { background: none; padding: 0; height: 20px; }
+  .nav-item.active { color: #fff; }
+  .nav-pill { position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 99px; background: var(--grad); box-shadow: 0 3px 10px rgba(46,173,92,.3); pointer-events: none; will-change: transform; }
+  .nav-pill.anim, .seg-pill.anim { transition: transform .42s cubic-bezier(.34,1.25,.5,1), width .42s cubic-bezier(.34,1.25,.5,1); }
+
+  /* 分段切換：膠囊滑過去 */
+  .add-tabs, .coin-modal-tabs { position: relative; display: flex; gap: 0; border: none; border-radius: 16px; padding: 3px; }
+  .coin-modal-tabs { margin: 14px 20px 0; background: #F0EDE8; }
+  .add-tab, .add-tab.active, .coin-modal-tab, .coin-modal-tab.active {
+    position: relative; z-index: 1; background: none; box-shadow: none; border: none; margin: 0; padding: 8px; transition: color .3s ease;
+  }
+  .seg-pill { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 13px; background: var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.1); pointer-events: none; }
+  .coin-modal-tabs .seg-pill { background: #fff; }
+
+  /* 底部視窗：拉桿、完整滑入滑出 */
+  .sheet-grab, .coin-modal-handle, .ft-modal-handle { width: 38px; height: 5px; border-radius: 3px; background: rgba(26,51,25,.18); }
+  .sheet-grab { margin: -10px auto 14px; }
+  .modal, .coin-modal, .ft-modal, .cl-exec-modal { transform: translateY(100%); transition: transform .3s cubic-bezier(.25,.46,.45,.94); overscroll-behavior: contain; }
+
+  .modal-overlay.open .modal, .coin-modal-overlay.open .coin-modal, .ft-modal-overlay.open .ft-modal, .cl-exec-overlay.open .cl-exec-modal { transform: translateY(0); }
+
+  /* 打卡：圓圈彈一下，勾勾畫出來 */
+  .just .check-circle { animation: checkPop .5s cubic-bezier(.3,1.4,.5,1) both; }
+  .just .check-circle polyline { stroke-dasharray: 24; animation: checkDraw .3s ease-out .12s both; }
+  @keyframes checkPop { 0% { transform: scale(.7); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  @keyframes checkDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+
+  /* 進場：進度條、圓環從 0 依序長出 */
+  .grow { animation: growBar .9s cubic-bezier(.25,.8,.25,1) var(--d,0ms) both; }
+  @keyframes growBar { from { width: 0; } }
+  .cal-arc { animation: arcIn .7s cubic-bezier(.25,.8,.25,1) var(--d) both; }
+  @keyframes arcIn { from { stroke-dashoffset: 282.8; opacity: 0; } }
+
+  /* iOS 開關 */
+  .sw, .pause-toggle-wrap input[type=checkbox] { -webkit-appearance: none; appearance: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: rgba(26,51,25,.16); flex-shrink: 0; transition: background .25s; }
+  .sw::after, .pause-toggle-wrap input[type=checkbox]::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); transition: transform .25s cubic-bezier(.3,.7,.3,1); }
+  .sw.on, .pause-toggle-wrap input[type=checkbox]:checked { background: var(--primary); }
+  .sw.on::after, .pause-toggle-wrap input[type=checkbox]:checked::after { transform: translateX(18px); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
@@ -1083,9 +1155,9 @@
 <!-- ===== TODAY PAGE ===== -->
 <div class="page active" id="page-today">
   <div class="header">
+    <button class="free-timer-fab" onclick="openFreeTimerModal()" title="自由計時">＋</button>
     <div class="header-text"><h1>ProHabs</h1></div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <button class="free-timer-fab" onclick="openFreeTimerModal()" title="自由計時">＋</button>
+    <div>
       <div class="coin-display" id="coin-display" onclick="openCoinModal()">
         <img src="dollar.png" alt="coin" style="width:22px;height:22px;">
         <span id="coin-total">0</span>
@@ -1093,24 +1165,24 @@
     </div>
   </div>
   <div class="date-nav-bar">
-    <button class="date-nav-btn" onclick="shiftViewDate(-1)">&#9664;</button>
+    <button class="date-nav-btn" onclick="shiftViewDate(-1)"><i data-ic="left"></i></button>
     <p class="today-date" id="today-date-display" onclick="toggleTodayCalendar()"></p>
-    <button class="date-nav-btn" onclick="shiftViewDate(1)">&#9654;</button>
+    <button class="date-nav-btn" onclick="shiftViewDate(1)"><i data-ic="right"></i></button>
   </div>
   <!-- 月曆面板 -->
   <div class="today-cal-panel" id="today-cal-panel">
     <div class="today-cal-inner">
       <div class="today-cal-nav">
-        <button onclick="changeTodayCal(-1)">‹</button>
+        <button onclick="changeTodayCal(-1)"><i data-ic="left"></i></button>
         <span class="today-cal-title" id="today-cal-title"></span>
-        <button onclick="changeTodayCal(1)">›</button>
+        <button onclick="changeTodayCal(1)"><i data-ic="right"></i></button>
       </div>
       <div class="today-cal-grid" id="today-cal-grid"></div>
     </div>
   </div>
 
   <div class="scroll-area">
-    <div class="progress-bar-wrap card" style="margin: 0 16px 12px; background: rgba(255,194,0,0.06);">
+    <div class="progress-bar-wrap card" style="margin: 0 16px 12px;">
       <div class="progress-label">
         <span>今日進度</span>
         <span id="progress-pct">0%</span>
@@ -1125,7 +1197,7 @@
 <div class="page" id="page-stats">
   <div class="header">
     <h1>統計</h1>
-    <p>幾乎每天有做，就是好習慣 🌱</p>
+    <p>幾乎每天有做，就是好習慣 <i data-ic="sprout"></i></p>
   </div>
   <div class="scroll-area">
     <div id="stats-summary-row"></div>
@@ -1174,7 +1246,7 @@
     <div id="add-panel-habit">
       <div class="add-type-row">
         <button class="add-type-btn active" id="add-type-normal" onclick="selectHabitType('normal')">一般習慣</button>
-        <button class="add-type-btn" id="add-type-checklist" onclick="selectHabitType('checklist')">☑ 清單習慣</button>
+        <button class="add-type-btn" id="add-type-checklist" onclick="selectHabitType('checklist')"><i data-ic="list"></i> 清單習慣</button>
       </div>
       <input class="text-input add-main-input" id="new-habit-name" placeholder="習慣名稱..." maxlength="30" style="width:100%;">
       <button class="btn-confirm btn-confirm-full" onclick="addHabit()">新增習慣</button>
@@ -1261,6 +1333,25 @@
             <div class="settings-row-chevron">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- App 設定 -->
+      <div class="settings-section">
+        <div class="settings-section-label">App 設定</div>
+        <div class="settings-group">
+          <div class="settings-row" onclick="toggleHaptic()">
+            <div class="settings-row-icon icon-gray">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M1.5 10.5v3M19.5 9v6M22.5 10.5v3"/>
+              </svg>
+            </div>
+            <div class="settings-row-body">
+              <div class="settings-row-title">震動回饋</div>
+              <div class="settings-row-sub">打卡、拖曳與切換時輕震一下</div>
+            </div>
+            <span class="sw" id="haptic-sw"></span>
           </div>
         </div>
       </div>
@@ -1387,7 +1478,7 @@
     <p class="timer-hint" id="timer-hint">先做兩分鐘，開始就是成功</p>
     <div class="timer-btns">
       <button class="timer-btn-cancel" onclick="cancelTimer()">取消</button>
-      <button class="timer-btn-main" id="timer-main-btn" onclick="toggleTimer()">▶</button>
+      <button class="timer-btn-main" id="timer-main-btn" onclick="toggleTimer()"><i data-ic="play"></i></button>
     </div>
     <button class="timer-btn-early" id="timer-early-btn" onclick="checkInAndClose()" style="display:none;">
       打卡完成
@@ -1416,8 +1507,8 @@
     </div>
 
     <div class="coin-modal-tabs">
-      <button class="coin-modal-tab active" id="coin-tab-shop" onclick="switchCoinTab('shop')">🛍️ 商店</button>
-      <button class="coin-modal-tab" id="coin-tab-earn" onclick="switchCoinTab('earn')">💰 賺幣方式</button>
+      <button class="coin-modal-tab active" id="coin-tab-shop" onclick="switchCoinTab('shop')"><i data-ic="bag"></i> 商店</button>
+      <button class="coin-modal-tab" id="coin-tab-earn" onclick="switchCoinTab('earn')"><i data-ic="coin"></i> 賺幣方式</button>
     </div>
 
     <div class="coin-modal-tab-panel active" id="coin-panel-shop">
@@ -1446,7 +1537,7 @@
 <!-- 新增商品 Modal -->
 <div class="add-shop-overlay" id="add-shop-modal">
   <div class="add-shop-dialog" onclick="event.stopPropagation()">
-    <div class="add-shop-icon">🛍️</div>
+    <div class="add-shop-icon" style="color:#FFC200;"><i data-ic="bag"></i></div>
     <div class="add-shop-title">新增商品</div>
     <div class="add-shop-field">
       <label class="add-shop-label">商品名稱</label>
@@ -1469,7 +1560,7 @@
 <!-- 購買確認 Modal -->
 <div class="add-shop-overlay" id="buy-confirm-modal">
   <div class="add-shop-dialog" onclick="event.stopPropagation()" style="text-align:center;">
-    <div class="add-shop-icon">🛒</div>
+    <div class="add-shop-icon" style="color:#FFC200;"><i data-ic="cart"></i></div>
     <div class="add-shop-title">確認購買</div>
     <div id="buy-confirm-text" style="font-size:14px;color:var(--text-sub);padding:0 4px 24px;line-height:1.7;"></div>
     <div class="add-shop-actions">
@@ -1482,7 +1573,7 @@
 <!-- 待領取通知 Modal -->
 <div class="pending-modal-overlay" id="pending-modal-overlay">
   <div class="pending-modal">
-    <div class="pending-modal-title">🎉 新的獎勵入帳！</div>
+    <div class="pending-modal-title"><i data-ic="spark"></i> 新的獎勵入帳！</div>
     <div id="pending-notif-list"></div>
     <button class="pending-modal-close" onclick="closePendingModal()">收下！</button>
   </div>
@@ -1581,10 +1672,10 @@
 
 
 <!-- Delete Confirm Modal -->
-<div class="modal-overlay" id="delete-modal">
+<div class="modal-overlay" id="delete-modal" style="z-index:1100;">
   <div class="modal">
-    <div class="modal-title">刪除習慣</div>
-    <p style="color:var(--text-sub);font-size:15px;">確定要刪除「<span id="delete-name"></span>」嗎？<br>所有打卡紀錄也會一併刪除。</p>
+    <div class="modal-title" id="delete-title"></div>
+    <p style="color:var(--text-sub);font-size:14px;line-height:1.7;">確定要刪除「<span id="delete-name"></span>」嗎？<br><span id="delete-note"></span></p>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('delete-modal')">取消</button>
       <button class="btn-confirm" style="background:#E53935;" onclick="confirmDelete()">刪除</button>
@@ -1611,8 +1702,6 @@ async function startApp() {
   checkPendingNotifs();
   renderToday();
   updateCoinDisplay();
-  initCoinModalSwipe();
-  initFreeTimerModalSwipe();
   syncFromCloud();
   // 顯示帳號 email 在設定頁
   const { data: { user } } = await sb.auth.getUser();
@@ -1689,8 +1778,8 @@ async function pushToCloud(showFeedback = false) {
     const { data: { user } } = await sb.auth.getUser();
     if (!user) { if (showFeedback) showToast('請先登入'); return; }
     await sb.from('user_data').upsert({ user_id: user.id, data: data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
-    if (showFeedback) showToast('✅ 已同步到雲端');
-  } catch (e) { if (showFeedback) showToast('❌ 同步失敗，請確認網路'); }
+    if (showFeedback) showToast('已同步到雲端', 'check');
+  } catch (e) { if (showFeedback) showToast('同步失敗，請確認網路', 'x'); }
 }
 
 // ===== COLOR PALETTE =====
@@ -1763,13 +1852,125 @@ function today() {
 
 let data = loadData();
 
+// ===== 圖示（統一線條風格，大小跟著文字、顏色跟著文字）=====
+const ICONS = {
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  left: '<path d="M15 5l-7 7 7 7"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  link: '<path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4.2-2.8-7-8-7 0 4.7 2.8 7 8 7z"/><path d="M12 15c0-3.6 2.6-6 8-6 0 4.2-2.8 6-8 6z"/>',
+  flame: '<path d="M12 3c.8 3.6 5.8 5.6 5.8 11.2a5.8 5.8 0 0 1-11.6 0c0-2 .9-3.6 2.1-4.7.2 1.5.9 2.4 1.9 2.6C9.8 9 10.400 5.600 12 3z"/>',
+  trophy: '<path d="M7 4h10v5.500a5 5 0 0 1-10 0z"/><path d="M7 6H4.200a3 3 0 0 0 3.300 4.500M17 6h2.800a3 3 0 0 1-3.300 4.500M12 14.500V20M8 20h8"/>',
+  bag: '<path d="M5 8h14l-1 12.500H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
+  cart: '<path d="M3 4h2.500l2.200 11h10l2.100-8H6.200"/><circle cx="9" cy="19.500" r="1.200"/><circle cx="16.500" cy="19.500" r="1.200"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+  spark: '<path d="M11 4l1.900 5.600 5.600 1.900-5.600 1.900L11 19l-1.900-5.600-5.600-1.900 5.600-1.900z"/><path d="M19 3v4M17 5h4M19 17v3M17.500 18.500h3"/>',
+  list: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 12.200l2.500 2.500 4.700-5"/>',
+  square: '<rect x="4" y="4" width="16" height="16" rx="4"/>',
+  pencil: '<path d="M4 20l1-4.200L16.300 4.500l3.200 3.200L8.200 19z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/>',
+  back: '<path d="M4.500 13a7.700 7.700 0 1 0 2-6.500L4 9"/><path d="M4 4v5h5"/>',
+  gem: '<path d="M7 4h10l4 5.500L12 20 3 9.500z"/><path d="M3 9.500h18"/>',
+  star: '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.900L12 16.900l-5.300 2.800 1.100-5.900L3.500 9.700l5.900-.8z"/>',
+  bolt: '<path fill="currentColor" d="M13 3L5 13.500h6L10 21l9-11h-6z"/>',
+  play: '<path fill="currentColor" d="M8 5v14l11-7z"/>',
+  pause: '<path stroke-width="4" d="M8 6v12M16 6v12"/>'
+};
+function ic(name, color) {
+  return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${color ? ` style="color:${color}"` : ''}>${ICONS[name]}</svg>`;
+}
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); }));
+
+// ===== 微互動 =====
+// 震動：iPhone 網頁靠切換隱藏的系統開關（iOS 18+），Android 用 vibrate；設定只存這台手機
+function hapticOn() { return localStorage.getItem('ph_haptic') !== '0'; }
+function haptic() {
+  if (!hapticOn()) return;
+  try {
+    if (navigator.vibrate) { navigator.vibrate(8); return; }
+    const l = document.createElement('label'), i = document.createElement('input');
+    l.ariaHidden = 'true'; l.style.display = 'none'; i.type = 'checkbox'; i.setAttribute('switch', '');
+    l.appendChild(i); document.head.appendChild(l); l.click(); l.remove();
+  } catch (e) {}
+}
+function applyHaptic() { document.getElementById('haptic-sw').classList.toggle('on', hapticOn()); }
+function toggleHaptic() { localStorage.setItem('ph_haptic', hapticOn() ? '0' : '1'); applyHaptic(); haptic(); }
+
+// 滑動膠囊（導覽列、分段切換共用）
+function placePill(bar, cls, animate) {
+  const on = bar && bar.querySelector('.active');
+  if (!on || !on.offsetWidth) return;
+  let pill = bar.querySelector('.' + cls);
+  const fresh = !pill;
+  if (fresh) { pill = document.createElement('span'); pill.className = cls; bar.prepend(pill); }
+  pill.classList.toggle('anim', animate && !fresh);
+  pill.style.width = on.offsetWidth + 'px';
+  pill.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+function syncPills(animate) {
+  placePill(document.querySelector('.bottom-nav'), 'nav-pill', animate);
+  document.querySelectorAll('.add-tabs, .coin-modal-tabs').forEach(b => placePill(b, 'seg-pill', animate));
+}
+window.addEventListener('resize', () => syncPills(false));
+
+// 底部視窗跟著手指往下拉關閉；拉不夠會彈回。內容要先捲到最上面才接手
+function sheetDrag(bg, sh, close) {
+  let y0 = 0, dy = 0, mode = null, lastY = 0, lastT = 0, vel = 0;
+  const atTop = el => { for (let n = el; n && n !== bg; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && n.scrollTop > 0) return false; return true; };
+  sh.addEventListener('touchstart', e => {
+    mode = null;
+    if (e.touches.length !== 1 || e.target.closest('input,textarea,select')) return;
+    y0 = lastY = e.touches[0].clientY; lastT = performance.now(); dy = vel = 0;
+    if (atTop(e.target)) mode = 'maybe';
+  }, { passive: true });
+  sh.addEventListener('touchmove', e => {
+    if (!mode) return;
+    const y = e.touches[0].clientY, now = performance.now();
+    if (mode === 'maybe') { if (y < y0) { mode = null; return; } if (y === y0) return; mode = 'drag'; }
+    e.preventDefault();
+    dy = Math.max(0, y - y0); vel = (y - lastY) / Math.max(1, now - lastT); lastY = y; lastT = now;
+    sh.style.transition = 'none'; sh.style.translate = `0 ${dy}px`;
+  }, { passive: false });
+  const end = () => {
+    if (mode !== 'drag') { mode = null; return; }
+    mode = null;
+    const reset = () => { sh.style.transition = sh.style.translate = ''; };
+    if (dy > sh.offsetHeight * 0.25 || vel > 0.6) {
+      sh.style.transition = 'translate .22s ease-in'; sh.style.translate = '0 100%';
+      if (document.activeElement) document.activeElement.blur();
+      close(); setTimeout(reset, 320);
+    } else {
+      sh.style.transition = 'translate .25s cubic-bezier(.3,1.2,.5,1)'; sh.style.translate = '0 0';
+      setTimeout(reset, 260);
+    }
+  };
+  sh.addEventListener('touchend', end); sh.addEventListener('touchcancel', end);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const grab = sh => { const g = document.createElement('div'); g.className = 'sheet-grab'; sh.prepend(g); };
+  document.querySelectorAll('.modal-overlay').forEach(bg => { const sh = bg.querySelector('.modal'); grab(sh); sheetDrag(bg, sh, () => closeModal(bg.id)); });
+  const cl = document.getElementById('cl-exec-modal');
+  grab(cl.firstElementChild); sheetDrag(cl, cl.firstElementChild, closeChecklistModal);
+  const coin = document.getElementById('coin-modal-overlay'); sheetDrag(coin, coin.firstElementChild, closeCoinModal);
+  const ft = document.getElementById('ft-modal-overlay'); sheetDrag(ft, ft.firstElementChild, closeFreeTimerModal);
+  applyHaptic();
+  syncPills(false);
+});
+
+let todayEnter = true;   // 進入今日頁時進度條才從 0 長出，打卡重畫時不重播
+let justToggled = null;  // 剛打卡的習慣：重畫後播打勾動畫
+
 // ===== NAVIGATION =====
 function switchPage(name, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   btn.classList.add('active');
-  if (name === 'today') { viewDateOffset = 0; renderToday(); }
+  syncPills(true);
+  if (name === 'today') { viewDateOffset = 0; todayEnter = true; renderToday(); }
   if (name === 'stats') renderStatsPage();
   if (name === 'manage') renderManage();
   if (name === 'backup') renderBackupInfo();
@@ -1817,6 +2018,7 @@ function renderToday() {
   document.getElementById('progress-pct').textContent = pct + '%';
   const fillEl = document.getElementById('progress-fill');
   fillEl.style.width = pct + '%';
+  if (todayEnter) { todayEnter = false; fillEl.classList.remove('grow'); void fillEl.offsetWidth; fillEl.classList.add('grow'); }
   const opacity = pct === 0 ? 0 : 0.25 + (pct / 100) * 0.75;
   fillEl.style.background = `rgba(255,194,0,${opacity.toFixed(2)})`;
 
@@ -1855,13 +2057,13 @@ function renderToday() {
 
       const header = document.createElement('div');
       header.className = 'chain-header';
-      header.innerHTML = `<div class="chain-line"></div><div class="chain-label">🔗 ${chain.name}</div><div class="chain-line"></div>`;
+      header.innerHTML = `<div class="chain-line"></div><div class="chain-label">${ic('link')} ${chain.name}</div><div class="chain-line"></div>`;
       group.appendChild(header);
 
       const allDone = chainHabits.every(h => h.records[viewStr]);
       const banner = document.createElement('div');
       banner.className = 'chain-complete-banner' + (allDone ? ' show' : '');
-      banner.textContent = `🎉 ${chain.name} 完成！`;
+      banner.innerHTML = `${ic('spark')} ${chain.name} 完成！`;
       banner.id = 'banner-' + chain.id;
       group.appendChild(banner);
 
@@ -1885,7 +2087,7 @@ function renderToday() {
   });
 
   if (habits.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🌱</div>還沒有習慣<br>去管理頁面新增吧！</div>`;
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('sprout')}</div>還沒有習慣<br>去管理頁面新增吧！</div>`;
   }
 }
 
@@ -1928,7 +2130,7 @@ function makePairRow(h, dateStr, chainId) {
   const elapsed = rec && typeof rec === 'object' ? rec.secs : null;
   const c = HABIT_COLORS[h.color] || HABIT_COLORS.green;
   const row = document.createElement('div');
-  row.className = 'pair-card-row' + (isDone ? ' done' : '');
+  row.className = 'pair-card-row' + (isDone ? ' done' : '') + (isDone && justToggled === h.id ? ' just' : '');
   row.dataset.habitId = h.id;
   row.style.cssText = `--hc-bg:${c.bg};--hc-done:${c.done};--hc-border:${c.border};--hc-accent:${c.accent};`;
   const hasTimer = h.targetUnit === '分鐘' || h.targetUnit === '秒';
@@ -1962,7 +2164,7 @@ function makeHabitCard(h, todayStr, chainId) {
   const elapsed = rec && typeof rec === 'object' ? rec.secs : null;
   const isChecklist = h.type === 'checklist';
   const card = document.createElement('div');
-  card.className = 'habit-card' + (isDone ? ' done' : '');
+  card.className = 'habit-card' + (isDone ? ' done' : '') + (isDone && justToggled === h.id ? ' just' : '');
   card.dataset.habitId = h.id;
   const c = HABIT_COLORS[h.color] || HABIT_COLORS.green;
   card.style.cssText = `--hc-bg:${c.bg};--hc-done:${c.done};--hc-border:${c.border};--hc-accent:${c.accent};`;
@@ -2026,11 +2228,14 @@ function toggleHabit(id, dateStr, chainId) {
     h.records[dateStr] = true;
   }
   saveData(data);
+  haptic();
+  justToggled = id;
   renderToday();
+  justToggled = null;
 
   // Rewards / penalties on check toggle
   if (!wasChecked) {
-    awardCoins(10, `${h.name} 打卡 ✅`);
+    awardCoins(10, `${h.name} 打卡`, 'check');
     checkComebackBonus(id, dateStr);
     checkStreakMilestone(id);
     checkDailyBonus(dateStr);
@@ -2130,7 +2335,7 @@ function renderTodayCalendar() {
     el.innerHTML = `
       <svg viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="${R}" fill="${fillColor}" stroke="${trackColor}" stroke-width="7"/>
-        <circle cx="50" cy="50" r="${R}" fill="none" stroke="${ringColor}" stroke-width="7"
+        <circle class="cal-arc" style="--d:${d * 14}ms" cx="50" cy="50" r="${R}" fill="none" stroke="${ringColor}" stroke-width="7"
           stroke-linecap="round" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
           transform="rotate(-90 50 50)"/>
       </svg>
@@ -2218,7 +2423,7 @@ function renderStatsPage() {
   list.innerHTML = '';
 
   if (data.habits.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🌱</div>還沒有習慣<br>去管理頁面新增吧！</div>`;
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('sprout')}</div>還沒有習慣<br>去管理頁面新增吧！</div>`;
     return;
   }
 
@@ -2244,13 +2449,13 @@ function renderStatsPage() {
             <span class="stat-milestone-remaining">還差 ${remaining} 天</span>
           </div>
           <div class="stat-milestone-track">
-            <div class="stat-milestone-fill" style="width:${pct}%"></div>
+            <div class="stat-milestone-fill grow" style="width:${pct}%;--d:${Math.min(list.childElementCount, 8) * 70}ms"></div>
           </div>
         </div>`;
     } else {
       milestoneHTML = `
         <div class="stat-milestone-wrap">
-          <div class="stat-milestone-label" style="color:var(--primary);font-size:13px;">🏆 已達成所有里程碑！</div>
+          <div class="stat-milestone-label" style="color:var(--primary);font-size:13px;">${ic('trophy','#FFC200')} 已達成所有里程碑！</div>
         </div>`;
     }
 
@@ -2272,17 +2477,17 @@ function renderStatsPage() {
     card.innerHTML = `
       <div class="stat-habit-header">
         <div class="stat-habit-name">${h.name}</div>
-        <div class="stat-today-badge ${todayDone ? 'done' : ''}">${todayDone ? '今天完成 ✓' : '今天還沒做'}</div>
+        <div class="stat-today-badge ${todayDone ? 'done' : ''}">${todayDone ? '今天完成 ' + ic('check') : '今天還沒做'}</div>
       </div>
       <div class="stat-streak-row">
         <div class="stat-streak-block">
           <div class="stat-streak-num">${streak}</div>
-          <div class="stat-streak-label">🔥 連續天數</div>
+          <div class="stat-streak-label">${ic('flame','#F59E0B')} 連續天數</div>
         </div>
         <div class="stat-streak-divider"></div>
         <div class="stat-streak-block">
           <div class="stat-streak-num best">${best}</div>
-          <div class="stat-streak-label">🏆 最佳紀錄</div>
+          <div class="stat-streak-label">${ic('trophy','#FFC200')} 最佳紀錄</div>
         </div>
       </div>
       ${milestoneHTML}
@@ -2310,7 +2515,7 @@ function openDayDetail(dateStr, day) {
     data.chains.forEach(chain => {
       const chainDone = doneHabits.filter(h => h.chain === chain.id);
       if (chainDone.length === 0) return;
-      html += `<div style="font-size:11px;font-weight:700;color:var(--primary);letter-spacing:0.8px;text-transform:uppercase;padding:12px 0 6px;">🔗 ${chain.name}</div>`;
+      html += `<div style="font-size:11px;font-weight:700;color:var(--primary);letter-spacing:0.8px;text-transform:uppercase;padding:12px 0 6px;">${ic('link')} ${chain.name}</div>`;
       chainDone.forEach(h => {
         html += habitDoneRow(h);
       });
@@ -2351,13 +2556,13 @@ function openDayModal(dateStr, day) {
 
   doneHabits.forEach(h => {
     html += `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F5F0EB;">
-      <span style="color:var(--primary);font-size:18px;">✅</span>
+      <span style="color:var(--primary);font-size:18px;">${ic('list')}</span>
       <span style="font-size:15px;font-weight:500;">${h.name}</span>
     </div>`;
   });
   missHabits.forEach(h => {
     html += `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F5F0EB;opacity:0.45;">
-      <span style="font-size:18px;">⬜</span>
+      <span style="font-size:18px;">${ic('square')}</span>
       <span style="font-size:15px;">${h.name}</span>
     </div>`;
   });
@@ -2372,7 +2577,7 @@ function renderManage() {
   list.innerHTML = '';
 
   if (data.habits.length === 0 && data.chains.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="empty-icon">📝</div>還沒有任何習慣</div>`;
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('pencil')}</div>還沒有任何習慣</div>`;
     return;
   }
 
@@ -2385,7 +2590,7 @@ function renderManage() {
     section.dataset.chainId = chain.id;
     section.innerHTML = `
       <div class="chain-section-header">
-        <span class="chain-section-name">🔗 ${chain.name}</span>
+        <span class="chain-section-name">${ic('link')} ${chain.name}</span>
         <button class="btn-sm btn-delete" style="background:rgba(255,255,255,0.2);color:white;border:none;" onclick="deleteChain('${chain.id}')">刪</button>
         <div class="chain-drag-handle">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg>
@@ -2437,7 +2642,7 @@ function makeManageItem(h) {
   if (isPaused) item.style.opacity = '0.5';
 
   const partner = h.pairedWith ? data.habits.find(x => x.id === h.pairedWith) : null;
-  const pairLabel = partner ? `<span style="font-size:11px;color:#92680A;font-weight:600;margin-left:6px;">⚡ ${partner.name}</span>` : '';
+  const pairLabel = partner ? `<span style="font-size:11px;color:#92680A;font-weight:600;margin-left:6px;">${ic('bolt')} ${partner.name}</span>` : '';
   const clManageBadge = h.type === 'checklist' ? `<span class="cl-manage-badge">清單</span>` : '';
 
   item.innerHTML = `
@@ -2521,11 +2726,12 @@ let pairLongPressFired = false; // true from long-press fire until next touchsta
 function onPairLongPress(id, item) {
   if (pairSelectId) return;
   pairSelectId = id;
+  haptic();
   pairLongPressFired = true; // mark: next click belongs to this touch, ignore it
   document.querySelectorAll('#manage-list .manage-item').forEach(el => el.classList.remove('pair-selected'));
   item.classList.add('pair-selected');
   const hint = document.getElementById('pair-select-hint');
-  if (hint) { hint.textContent = '⚡ 點另一個習慣來配對，或再點同一個取消'; hint.style.display = 'block'; }
+  if (hint) { hint.innerHTML = ic('bolt') + ' 點另一個習慣來配對，或再點同一個取消'; hint.style.display = 'block'; }
 }
 
 function onPairTap(id) {
@@ -2586,10 +2792,11 @@ function renderClExecItems(h) {
   const allDone = clExecChecked.every(v => v);
   const doneBtn = document.getElementById('cl-exec-done-btn');
   doneBtn.classList.toggle('ready', allDone);
-  doneBtn.textContent = allDone ? (clExecIsRepeat ? '太棒了！✓' : '全部完成 ✓') : (clExecIsRepeat ? '重新打勾' : '全部完成 ✓');
+  doneBtn.innerHTML = (clExecIsRepeat ? (allDone ? '太棒了！' : '重新打勾') : '全部完成 ') + (clExecIsRepeat && !allDone ? '' : ic('check'));
 }
 
 function toggleClItem(idx) {
+  haptic();
   clExecChecked[idx] = !clExecChecked[idx];
   const h = data.habits.find(x => x.id === clExecHabitId);
   renderClExecItems(h);
@@ -2620,7 +2827,7 @@ function executePair(idA, idB) {
   b.pairedWith = a.id;
   saveData(data);
   renderManage();
-  showToast(`⚡ 已配對：${a.name} + ${b.name}`);
+  showToast(`已配對：${a.name} + ${b.name}`, 'bolt');
 }
 
 function unpairHabit(id) {
@@ -2637,282 +2844,115 @@ function unpairHabit(id) {
 // ===== DRAG & DROP (Touch) =====
 let dragState = null;
 
-function initDragDrop() {
-  const handles = document.querySelectorAll('.drag-handle');
-  handles.forEach(handle => {
-    handle.addEventListener('touchstart', onDragStart, { passive: false });
-  });
+// 長按把手 0.25 秒拿起；期間手指滑超過 8px 就當成捲動
+const DRAG_HOLD_MS = 250;
+let dragHold = null;
+function cancelDragHold() { if (dragHold) clearTimeout(dragHold.timer); dragHold = null; }
+
+function initDragDrop() { document.querySelectorAll('#manage-list .drag-handle').forEach(h => bindDragHandle(h, 'habit')); }
+function initChainDrag() { document.querySelectorAll('#manage-list .chain-drag-handle').forEach(h => bindDragHandle(h, 'chain')); }
+
+function bindDragHandle(handle, kind) {
+  handle.addEventListener('touchstart', e => {
+    cancelDragHold();
+    if (dragState || e.touches.length !== 1) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    dragHold = { x, y, timer: setTimeout(() => { dragHold = null; if (handle.isConnected) startDrag(handle, kind, y); }, DRAG_HOLD_MS) };
+  }, { passive: true });
+  handle.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    if (dragState) {
+      if (e.cancelable) e.preventDefault();
+      if (dragState.done) return;
+      dragState.y = t.clientY;
+      dragState.ghost.style.top = (t.clientY - dragState.offY) + 'px';
+      placeDropIndicator();
+    } else if (dragHold && Math.hypot(t.clientX - dragHold.x, t.clientY - dragHold.y) > 8) cancelDragHold();
+  }, { passive: false });
+  handle.addEventListener('touchend', () => { cancelDragHold(); endDrag(true); });
+  handle.addEventListener('touchcancel', () => { cancelDragHold(); endDrag(false); });
+  handle.addEventListener('contextmenu', e => e.preventDefault());
 }
 
-function onDragStart(e) {
-  e.preventDefault();
-  const item = e.currentTarget.closest('.manage-item');
-  if (!item) return;
-  const habitId = item.dataset.habitId;
-  const touch = e.touches[0];
-  // Don't create ghost/placeholder yet — wait for real finger movement
-  dragState = { habitId, item, ghost: null, indicator: null, startX: touch.clientX, startY: touch.clientY, activated: false };
-  document.addEventListener('touchmove', onDragMove, { passive: false });
-  document.addEventListener('touchend', onDragEnd);
+// 被拿起時看得到的部分：習慣是整張卡片，鏈條是標題列
+function dragFace(item, kind) { return kind === 'chain' ? item.querySelector('.chain-section-header') : item; }
+
+function startDrag(handle, kind, y) {
+  const item = handle.closest(kind === 'chain' ? '.chain-section' : '.manage-item');
+  const face = dragFace(item, kind), r = face.getBoundingClientRect();
+  const ghost = face.cloneNode(true);
+  ghost.classList.add('drag-ghost');
+  Object.assign(ghost.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.appendChild(ghost);
+  const indicator = document.createElement('div');
+  indicator.className = 'drop-indicator';
+  item.classList.add('drag-source');
+  dragState = { kind, item, ghost, indicator, y, offY: y - r.top, slot: null, raf: 0, done: false };
+  haptic();
+  placeDropIndicator();
+  dragState.raf = requestAnimationFrame(dragAutoScroll);
 }
 
-function onDragMove(e) {
-  if (!dragState) return;
-  e.preventDefault();
-  const touch = e.touches[0];
+function placeDropIndicator() {
+  const { kind, item, indicator, y } = dragState;
+  const list = document.getElementById('manage-list');
+  // 習慣：手指在鏈條內就插進鏈條，否則放在最外層；鏈條只在最外層移動
+  const inner = kind === 'habit' && [...list.querySelectorAll('.chain-inner-list')].find(l => { const r = l.getBoundingClientRect(); return y >= r.top && y <= r.bottom; });
+  const box = inner || list;
+  const before = [...box.children].find(el => {
+    if (el === item || !el.matches('.manage-item, .chain-section')) return false;
+    const r = el.getBoundingClientRect();
+    return y < r.top + r.height / 2;
+  }) || null;
+  if (indicator.parentNode !== box || indicator.nextSibling !== before) box.insertBefore(indicator, before);
+  const slot = before || box;
+  if (dragState.slot && dragState.slot !== slot) haptic(); // 換位置時輕震
+  dragState.slot = slot;
+}
 
-  if (!dragState.activated) {
-    const dx = touch.clientX - dragState.startX;
-    const dy = touch.clientY - dragState.startY;
-    if (Math.sqrt(dx*dx + dy*dy) < 10) return;
-    // Enough movement — create ghost + drop indicator
-    const { item, habitId } = dragState;
-    const rect = item.getBoundingClientRect();
-    const ghost = document.createElement('div');
-    ghost.className = 'drag-ghost';
-    ghost.textContent = data.habits.find(h => h.id === habitId)?.name || '';
-    ghost.style.width = rect.width + 'px';
-    ghost.style.top = (touch.clientY - 24) + 'px';
-    ghost.style.left = rect.left + 'px';
-    document.body.appendChild(ghost);
-    const indicator = document.createElement('div');
-    indicator.className = 'drop-indicator';
-    item.parentNode.insertBefore(indicator, item);
-    item.classList.add('dragging');
-    dragState.ghost = ghost;
-    dragState.indicator = indicator;
-    dragState.activated = true;
+// 靠近畫面上下緣時自動捲動，越靠近越快（下緣要扣掉導覽列）
+function dragAutoScroll() {
+  if (!dragState || dragState.done) return;
+  const edge = 80, top = edge, bottom = window.innerHeight - 90 - edge, y = dragState.y;
+  const v = y < top ? -Math.min(1, (top - y) / edge) : y > bottom ? Math.min(1, (y - bottom) / edge) : 0;
+  if (v) {
+    const from = window.scrollY;
+    window.scrollBy(0, Math.sign(v) * Math.ceil(Math.abs(v) * 14));
+    if (window.scrollY !== from) placeDropIndicator();
   }
-
-  const { ghost, indicator } = dragState;
-  ghost.style.top = (touch.clientY - 24) + 'px';
-
-  ghost.style.display = 'none';
-  indicator.style.display = 'none';
-  const elBelow = document.elementFromPoint(touch.clientX, touch.clientY);
-  ghost.style.display = '';
-  indicator.style.display = '';
-
-  if (!elBelow) return;
-
-  const dragHabit = data.habits.find(h => h.id === dragState.habitId);
-  const isStandalone = !dragHabit?.chain;
-
-  if (isStandalone) {
-    const manageList = document.getElementById('manage-list');
-    const targetInnerList = elBelow.closest('.chain-inner-list');
-
-    if (targetInnerList) {
-      // Finger is inside a chain — drop into that chain
-      const targetItem = elBelow.closest('.manage-item:not(.dragging)');
-      if (targetItem && targetItem.parentNode === targetInnerList) {
-        const targetRect = targetItem.getBoundingClientRect();
-        if (touch.clientY < targetRect.top + targetRect.height / 2) {
-          targetInnerList.insertBefore(indicator, targetItem);
-        } else {
-          targetInnerList.insertBefore(indicator, targetItem.nextSibling);
-        }
-      } else {
-        targetInnerList.appendChild(indicator);
-      }
-    } else {
-      // Standalone item: indicator moves at #manage-list level
-      const chainSection = elBelow.closest('.chain-section');
-      const standaloneItem = elBelow.closest('.manage-item:not(.dragging)');
-      const topLevelTarget = chainSection || (standaloneItem && standaloneItem.parentNode === manageList ? standaloneItem : null);
-      if (topLevelTarget) {
-        const rect = topLevelTarget.getBoundingClientRect();
-        if (touch.clientY < rect.top + rect.height / 2) {
-          manageList.insertBefore(indicator, topLevelTarget);
-        } else {
-          manageList.insertBefore(indicator, topLevelTarget.nextSibling);
-        }
-      }
-    }
-  } else {
-    // Chain habit: can move within its chain-inner-list OR out to #manage-list (to become standalone)
-    const manageList = document.getElementById('manage-list');
-    const targetInnerList = elBelow.closest('.chain-inner-list');
-    const myInnerList = dragState.item.closest('.chain-inner-list');
-
-    if (targetInnerList && targetInnerList === myInnerList) {
-      // Reordering within the same chain
-      const targetItem = elBelow.closest('.manage-item:not(.dragging)');
-      if (targetItem) {
-        const targetRect = targetItem.getBoundingClientRect();
-        if (touch.clientY < targetRect.top + targetRect.height / 2) {
-          targetItem.parentNode.insertBefore(indicator, targetItem);
-        } else {
-          targetItem.parentNode.insertBefore(indicator, targetItem.nextSibling);
-        }
-      } else {
-        myInnerList.appendChild(indicator);
-      }
-    } else if (!targetInnerList) {
-      // Dragged outside any chain — treat like a standalone drop at #manage-list level
-      const chainSection = elBelow.closest('.chain-section');
-      const standaloneItem = elBelow.closest('.manage-item:not(.dragging)');
-      const topLevelTarget = chainSection || (standaloneItem && standaloneItem.parentNode === manageList ? standaloneItem : null);
-      if (topLevelTarget) {
-        const rect = topLevelTarget.getBoundingClientRect();
-        if (touch.clientY < rect.top + rect.height / 2) {
-          manageList.insertBefore(indicator, topLevelTarget);
-        } else {
-          manageList.insertBefore(indicator, topLevelTarget.nextSibling);
-        }
-      }
-    }
-  }
+  dragState.raf = requestAnimationFrame(dragAutoScroll);
 }
 
-function onDragEnd(e) {
-  if (!dragState) return;
-  document.removeEventListener('touchmove', onDragMove);
-  document.removeEventListener('touchend', onDragEnd);
-  if (!dragState.activated) { dragState = null; return; }
-  const { habitId, item, ghost, indicator } = dragState;
+function endDrag(commit) {
+  const d = dragState;
+  if (!d || d.done) return;
+  d.done = true;
+  cancelAnimationFrame(d.raf);
+  if (commit) d.indicator.parentNode.insertBefore(d.item, d.indicator);
+  d.indicator.remove();
+  d.item.classList.add('drop');
+  const r = dragFace(d.item, d.kind).getBoundingClientRect();
+  d.ghost.classList.add('drop');
+  Object.assign(d.ghost.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px' });
+  if (commit) saveManageOrder(d.kind);
+  setTimeout(() => { d.ghost.remove(); dragState = null; renderManage(); }, 210);
+}
 
-  // Insert item where indicator is, then remove indicator
-  indicator.parentNode.insertBefore(item, indicator);
-  indicator.remove();
-  item.classList.remove('dragging');
-  ghost.remove();
-
-  // Rebuild data.habits from DOM, and update h.chain based on where each item landed
-  const allIds = [];
-  const chainAssignment = {}; // habitId -> chainId or null
+// 依畫面順序重建資料；畫面上沒出現的習慣或鏈條保留在最後，不會遺失
+function saveManageOrder(kind) {
+  const habits = [], chains = [];
   document.querySelectorAll('#manage-list > .chain-section, #manage-list > .manage-item').forEach(el => {
-    if (el.classList.contains('chain-section')) {
-      const chainId = el.dataset.chainId;
-      el.querySelectorAll('.chain-inner-list .manage-item').forEach(mi => {
-        allIds.push(mi.dataset.habitId);
-        chainAssignment[mi.dataset.habitId] = chainId;
-      });
-    } else {
-      allIds.push(el.dataset.habitId);
-      chainAssignment[el.dataset.habitId] = null;
-    }
+    const chainId = el.dataset.chainId || null;
+    if (chainId) chains.push(data.chains.find(c => c.id === chainId));
+    (chainId ? el.querySelectorAll('.manage-item') : [el]).forEach(mi => {
+      const h = data.habits.find(x => x.id === mi.dataset.habitId);
+      h.chain = chainId;
+      habits.push(h);
+    });
   });
-  data.habits = allIds.map(id => {
-    const h = data.habits.find(h => h.id === id);
-    if (h && id in chainAssignment) h.chain = chainAssignment[id] || undefined;
-    return h;
-  }).filter(Boolean);
-
+  data.habits = [...habits, ...data.habits.filter(h => !habits.includes(h))];
+  if (kind === 'chain') data.chains = [...chains, ...data.chains.filter(c => !chains.includes(c))];
   saveData(data);
-  dragState = null;
-  document.removeEventListener('touchmove', onDragMove);
-  document.removeEventListener('touchend', onDragEnd);
-
-  // Re-render to clean up empty drop zones etc.
-  setTimeout(() => renderManage(), 100);
-}
-
-
-
-// ── Chain section drag-and-drop ──
-let chainDragState = null;
-
-function initChainDrag() {
-  document.querySelectorAll('.chain-drag-handle').forEach(handle => {
-    handle.addEventListener('touchstart', onChainDragStart, { passive: false });
-  });
-}
-
-function onChainDragStart(e) {
-  e.preventDefault();
-  const section = e.currentTarget.closest('.chain-section');
-  if (!section) return;
-  const touch = e.touches[0];
-  chainDragState = { section, ghost: null, indicator: null, startX: touch.clientX, startY: touch.clientY, activated: false };
-  document.addEventListener('touchmove', onChainDragMove, { passive: false });
-  document.addEventListener('touchend', onChainDragEnd);
-}
-
-function onChainDragMove(e) {
-  if (!chainDragState) return;
-  e.preventDefault();
-  const touch = e.touches[0];
-
-  if (!chainDragState.activated) {
-    const dx = touch.clientX - chainDragState.startX;
-    const dy = touch.clientY - chainDragState.startY;
-    if (Math.sqrt(dx*dx + dy*dy) < 10) return;
-    const { section } = chainDragState;
-    const rect = section.getBoundingClientRect();
-    const ghost = document.createElement('div');
-    ghost.className = 'drag-ghost';
-    ghost.textContent = section.querySelector('.chain-section-name')?.textContent || '';
-    ghost.style.width = rect.width + 'px';
-    ghost.style.top = (touch.clientY - 24) + 'px';
-    ghost.style.left = rect.left + 'px';
-    document.body.appendChild(ghost);
-    const indicator = document.createElement('div');
-    indicator.className = 'drop-indicator';
-    section.parentNode.insertBefore(indicator, section);
-    section.style.opacity = '0.4';
-    chainDragState.ghost = ghost;
-    chainDragState.indicator = indicator;
-    chainDragState.activated = true;
-  }
-
-  const { ghost, indicator, section } = chainDragState;
-  ghost.style.top = (touch.clientY - 24) + 'px';
-
-  ghost.style.display = 'none';
-  indicator.style.display = 'none';
-  const elBelow = document.elementFromPoint(touch.clientX, touch.clientY);
-  ghost.style.display = '';
-  indicator.style.display = '';
-  if (!elBelow) return;
-
-  const manageList = document.getElementById('manage-list');
-  // Find the top-level element (chain-section or standalone manage-item) under finger
-  let topTarget = elBelow.closest('#manage-list > .chain-section, #manage-list > .manage-item');
-  // If finger is over the dragged section itself, skip
-  if (!topTarget || topTarget === section) return;
-
-  const rect = topTarget.getBoundingClientRect();
-  if (touch.clientY < rect.top + rect.height / 2) {
-    manageList.insertBefore(indicator, topTarget);
-  } else {
-    manageList.insertBefore(indicator, topTarget.nextSibling);
-  }
-}
-
-function onChainDragEnd(e) {
-  document.removeEventListener('touchmove', onChainDragMove);
-  document.removeEventListener('touchend', onChainDragEnd);
-  if (!chainDragState) return;
-  if (!chainDragState.activated) { chainDragState = null; return; }
-  const { section, ghost, indicator } = chainDragState;
-
-  indicator.parentNode.insertBefore(section, indicator);
-  indicator.remove();
-  section.style.opacity = '';
-  ghost.remove();
-
-  // Rebuild data.chains order from DOM
-  const chainOrder = [];
-  document.querySelectorAll('#manage-list > .chain-section').forEach(el => {
-    chainOrder.push(el.dataset.chainId);
-  });
-  data.chains = chainOrder.map(id => data.chains.find(c => c.id === id)).filter(Boolean);
-
-  // Rebuild data.habits order from mixed DOM
-  const allIds = [];
-  document.querySelectorAll('#manage-list > .chain-section, #manage-list > .manage-item').forEach(el => {
-    if (el.classList.contains('chain-section')) {
-      el.querySelectorAll('.chain-inner-list .manage-item').forEach(mi => allIds.push(mi.dataset.habitId));
-    } else {
-      allIds.push(el.dataset.habitId);
-    }
-  });
-  data.habits = allIds.map(id => data.habits.find(h => h.id === id)).filter(Boolean);
-
-  saveData(data);
-  chainDragState = null;
-  setTimeout(() => renderManage(), 100);
 }
 
 function switchAddTab(tab) {
@@ -2921,6 +2961,7 @@ function switchAddTab(tab) {
   document.getElementById('add-panel-habit').style.display = tab === 'habit' ? 'block' : 'none';
   document.getElementById('add-panel-chain').style.display = tab === 'chain' ? 'block' : 'none';
   const focusId = tab === 'habit' ? 'new-habit-name' : 'new-chain-name';
+  syncPills(true);
   setTimeout(() => document.getElementById(focusId).focus(), 50);
 }
 
@@ -3031,8 +3072,8 @@ function renderChecklistItemsEditor(h) {
     const row = document.createElement('div');
     row.className = 'cl-item-row';
     row.innerHTML = `
-      <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},-1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
-      <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},1)" ${idx === items.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},-1)" ${idx === 0 ? 'disabled' : ''}>${ic('up')}</button>
+      <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},1)" ${idx === items.length - 1 ? 'disabled' : ''}>${ic('down')}</button>
       <div class="cl-item-label">${text}</div>
       <button class="cl-item-del-btn" onclick="removeChecklistSettingsItem(${idx})">×</button>
     `;
@@ -3102,6 +3143,7 @@ function renderColorSwatches() {
 }
 
 function toggleDay(d) {
+  haptic();
   const idx = settingsDays.indexOf(d);
   if (idx >= 0) settingsDays.splice(idx, 1); else settingsDays.push(d);
   renderDayToggles();
@@ -3134,29 +3176,43 @@ function saveHabitSettings() {
   saveData(data);
   closeModal('habit-settings-modal');
   renderManage();
+  haptic();
+  showToast('已儲存', 'check');
 }
 
 // Delete
-let deletingId = null;
-function openDelete(id) {
-  deletingId = id;
-  const h = data.habits.find(x => x.id === id);
-  document.getElementById('delete-name').textContent = h.name;
+let deleteAction = null;
+function askDelete(title, name, note, action) {
+  deleteAction = action;
+  document.getElementById('delete-title').textContent = title;
+  document.getElementById('delete-name').textContent = name;
+  document.getElementById('delete-note').textContent = note;
+  haptic();
   openModal('delete-modal');
 }
 function confirmDelete() {
-  data.habits = data.habits.filter(x => x.id !== deletingId);
-  saveData(data);
+  const action = deleteAction;
+  deleteAction = null;
   closeModal('delete-modal');
-  renderManage();
+  if (action) action();
+}
+function openDelete(id) {
+  const h = data.habits.find(x => x.id === id);
+  askDelete('刪除習慣', h.name, '所有打卡紀錄也會一併刪除。', () => {
+    data.habits = data.habits.filter(x => x.id !== id);
+    saveData(data);
+    renderManage();
+  });
 }
 
 function deleteChain(chainId) {
-  // Detach habits from this chain (become standalone)
-  data.habits.forEach(h => { if (h.chain === chainId) h.chain = null; });
-  data.chains = data.chains.filter(c => c.id !== chainId);
-  saveData(data);
-  renderManage();
+  const chain = data.chains.find(c => c.id === chainId);
+  askDelete('刪除鏈條', chain.name, '裡面的習慣會保留，變成獨立習慣。', () => {
+    data.habits.forEach(h => { if (h.chain === chainId) h.chain = null; });
+    data.chains = data.chains.filter(c => c.id !== chainId);
+    saveData(data);
+    renderManage();
+  });
 }
 
 // ===== BACKUP PAGE =====
@@ -3177,7 +3233,7 @@ function deleteAllRecords() {
   closeModal('delete-records-modal');
   renderToday();
   renderManage();
-  showToast('✅ 已全部清除');
+  showToast('已全部清除', 'check');
 }
 
 function exportBackup() {
@@ -3195,7 +3251,7 @@ function exportBackup() {
   const timeStr = `${now.getMonth()+1}/${now.getDate()} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
   const infoEl = document.getElementById('export-info');
   if (infoEl) infoEl.textContent = timeStr;
-  showToast('✅ 備份已下載！');
+  showToast('備份已下載！', 'check');
 }
 
 function importBackup(input) {
@@ -3206,7 +3262,7 @@ function importBackup(input) {
     try {
       const imported = JSON.parse(e.target.result);
       if (!imported.habits || !Array.isArray(imported.habits)) {
-        showToast('❌ 檔案格式錯誤');
+        showToast('檔案格式錯誤', 'x');
         return;
       }
       if (!confirm(`確定要匯入備份嗎？\n目前的 ${data.habits.length} 個習慣資料將被覆蓋。`)) {
@@ -3214,10 +3270,10 @@ function importBackup(input) {
         return;
       }
       saveData(imported);
-      showToast('✅ 匯入成功！重新載入中...');
+      showToast('匯入成功！重新載入中...', 'check');
       setTimeout(() => location.reload(), 1200);
     } catch {
-      showToast('❌ 無法讀取檔案');
+      showToast('無法讀取檔案', 'x');
     }
     input.value = '';
   };
@@ -3263,7 +3319,7 @@ function openTimer(habitId, habitName, targetSecs, targetLabel) {
   document.getElementById('timer-ring-progress').style.strokeDashoffset = CIRCUMFERENCE;
   document.getElementById('timer-early-btn').style.display = 'none';
   const btn = document.getElementById('timer-main-btn');
-  btn.textContent = '▶';
+  btn.innerHTML = ic('play');
   btn.onclick = toggleTimer;
   btn.style.background = '#2EAD5C';
   document.getElementById('timer-overlay').classList.add('open');
@@ -3274,12 +3330,12 @@ function toggleTimer() {
   if (timerRunning) {
     clearInterval(timerInterval);
     timerRunning = false;
-    btn.textContent = '▶';
+    btn.innerHTML = ic('play');
     btn.style.background = '#2EAD5C';
   } else {
     timerStartWallTime = Date.now() - timerElapsed * 1000;
     timerRunning = true;
-    btn.textContent = '⏸';
+    btn.innerHTML = ic('pause');
     btn.style.background = 'rgba(255,255,255,0.12)';
     timerInterval = setInterval(timerTick, 1000);
   }
@@ -3320,13 +3376,13 @@ function timerTick() {
     document.getElementById('timer-overlay').classList.add('milestone');
     const enc = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
     document.getElementById('timer-hint').textContent = enc;
-    document.getElementById('timer-subtitle').textContent = '達標！繼續加油 💪';
+    document.getElementById('timer-subtitle').textContent = '達標！繼續加油';
   }
 }
 
 function timerComplete() {
-  document.getElementById('timer-display').textContent = '✓';
-  document.getElementById('timer-hint').textContent = '完成！辛苦了 🎉';
+  document.getElementById('timer-display').innerHTML = ic('check');
+  document.getElementById('timer-hint').textContent = '完成！辛苦了';
   const btn = document.getElementById('timer-main-btn');
   btn.textContent = '打卡完成！';
   btn.style.background = '#2EAD5C';
@@ -3343,7 +3399,7 @@ function checkInAndClose() {
       data.totalCoins += earned;
       saveData(data);
       updateCoinDisplay();
-      showRewardToast(earned, `${activityName} ⏱`);
+      showRewardToast(earned, activityName, 'clock');
       showCoinReward(earned);
     }
     return;
@@ -3386,17 +3442,17 @@ function updateCoinDisplay() {
 }
 
 // ===== REWARD SYSTEM =====
-function awardCoins(amount, reason) {
+function awardCoins(amount, reason, icon) {
   data.totalCoins = (data.totalCoins || 0) + amount;
   saveData(data);
   updateCoinDisplay();
-  showRewardToast(amount, reason);
+  showRewardToast(amount, reason, icon);
 }
 
-function showRewardToast(amount, reason) {
+function showRewardToast(amount, reason, icon) {
   const toast = document.createElement('div');
   toast.className = 'reward-toast';
-  toast.innerHTML = `<img src="dollar.png" style="width:24px;height:24px;"><div><div class="reward-toast-amount">${amount >= 0 ? '+' : ''}${amount} 金幣</div><div class="reward-toast-reason">${reason}</div></div>`;
+  toast.innerHTML = `<img src="dollar.png" style="width:24px;height:24px;"><div><div class="reward-toast-amount">${amount >= 0 ? '+' : ''}${amount} 金幣</div><div class="reward-toast-reason">${reason}${icon ? ' ' + ic(icon) : ''}</div></div>`;
   document.body.appendChild(toast);
   requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
   setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3200);
@@ -3418,11 +3474,11 @@ function checkDailyBonus(dateStr) {
   if (pct === 1) {
     data.claimedDailyBonus[dateStr] = 'full';
     saveData(data);
-    setTimeout(() => awardCoins(50, '今日全部完成 🎉'), 400);
+    setTimeout(() => awardCoins(50, '今日全部完成', 'spark'), 400);
   } else if (pct >= 0.8) {
     data.claimedDailyBonus[dateStr] = 'partial';
     saveData(data);
-    setTimeout(() => awardCoins(20, `今日完成 ${Math.round(pct*100)}% ✅`), 400);
+    setTimeout(() => awardCoins(20, `今日完成 ${Math.round(pct*100)}%`, 'check'), 400);
   }
 }
 
@@ -3443,7 +3499,7 @@ function checkStreakMilestone(habitId) {
         data.claimedMilestones[habitId][m] = streakStart;
         saveData(data);
         const d = delay;
-        setTimeout(() => awardCoins(reward, `${h.name} 連續 ${m} 天 🔥`), d);
+        setTimeout(() => awardCoins(reward, `${h.name} 連續 ${m} 天`, 'flame'), d);
         delay += 600;
       }
     }
@@ -3462,7 +3518,7 @@ function checkComebackBonus(habitId, dateStr) {
   }
   if (missed >= 3) {
     const hasHistory = Object.keys(h.records || {}).some(k => k < dateStr);
-    if (hasHistory) setTimeout(() => awardCoins(15, `${h.name} 重新回來 💪`), 200);
+    if (hasHistory) setTimeout(() => awardCoins(15, `${h.name} 重新回來`, 'back'), 200);
   }
 }
 
@@ -3490,7 +3546,7 @@ function checkPerfectWeek(dateStr) {
   }
   data.claimedWeekBonus[weekKey] = true;
   saveData(data);
-  setTimeout(() => awardCoins(150, '完美一週 ✨'), 1200);
+  setTimeout(() => awardCoins(150, '完美一週', 'star'), 1200);
 }
 
 function checkMonthlySettlement() {
@@ -3515,13 +3571,13 @@ function checkMonthlySettlement() {
   data.lastSettledMonth = prevMonth;
   if (totalPossible > 0) {
     const rate = Math.round(totalDone / totalPossible * 100);
-    let reward = 0, label = '';
-    if (rate >= 95) { reward = 500; label = `${prevD.getMonth()+1}月完成率 ${rate}%，完美月份 💎`; }
-    else if (rate >= 80) { reward = 250; label = `${prevD.getMonth()+1}月完成率 ${rate}%，非常優秀 🌟`; }
-    else if (rate >= 60) { reward = 100; label = `${prevD.getMonth()+1}月完成率 ${rate}%，繼續加油 ✅`; }
+    let reward = 0, label = '', icon = '';
+    if (rate >= 95) { reward = 500; icon = 'gem'; label = `${prevD.getMonth()+1}月完成率 ${rate}%，完美月份`; }
+    else if (rate >= 80) { reward = 250; icon = 'star'; label = `${prevD.getMonth()+1}月完成率 ${rate}%，非常優秀`; }
+    else if (rate >= 60) { reward = 100; icon = 'check'; label = `${prevD.getMonth()+1}月完成率 ${rate}%，繼續加油`; }
     if (reward > 0) {
       data.totalCoins = (data.totalCoins || 0) + reward;
-      data.pendingNotifs.push({ reason: label, amount: reward, date: today() });
+      data.pendingNotifs.push({ reason: label, icon, amount: reward, date: today() });
     }
   }
   saveData(data);
@@ -3536,7 +3592,7 @@ function checkPendingNotifs() {
   const list = document.getElementById('pending-notif-list');
   list.innerHTML = notifs.map(n => `
     <div class="pending-notif-item">
-      <div class="pending-notif-reason">${n.reason}</div>
+      <div class="pending-notif-reason">${n.icon ? ic(n.icon) + ' ' : ''}${n.reason.replace(/\s*[✅🌟💎]/gu, '')}</div>
       <div class="pending-notif-amount">+${n.amount} 金幣</div>
     </div>`).join('');
   document.getElementById('pending-modal-overlay').classList.add('open');
@@ -3624,7 +3680,7 @@ function startFreeTimer() {
   document.getElementById('timer-early-btn').textContent = '領取金幣';
   document.getElementById('timer-early-btn').style.display = 'none';
   const btn = document.getElementById('timer-main-btn');
-  btn.textContent = '▶';
+  btn.innerHTML = ic('play');
   btn.style.background = '#2EAD5C';
   btn.onclick = toggleTimer;
   document.getElementById('timer-overlay').classList.remove('milestone');
@@ -3650,6 +3706,7 @@ function switchCoinTab(tab) {
     document.getElementById('coin-tab-' + t).classList.toggle('active', t === tab);
     document.getElementById('coin-panel-' + t).classList.toggle('active', t === tab);
   });
+  syncPills(true);
 }
 
 function openCoinModal() {
@@ -3661,26 +3718,6 @@ function openCoinModal() {
 
 function closeCoinModal() {
   document.getElementById('coin-modal-overlay').classList.remove('open');
-}
-
-function initCoinModalSwipe() {
-  const modal = document.querySelector('#coin-modal-overlay .coin-modal');
-  let startY = 0;
-  modal.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
-  modal.addEventListener('touchend', e => {
-    const dy = e.changedTouches[0].clientY - startY;
-    if (modal.scrollTop === 0 && dy > 80) closeCoinModal();
-  }, { passive: true });
-}
-
-function initFreeTimerModalSwipe() {
-  const modal = document.querySelector('#ft-modal-overlay .ft-modal');
-  let startY = 0;
-  modal.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
-  modal.addEventListener('touchend', e => {
-    const dy = e.changedTouches[0].clientY - startY;
-    if (dy > 80) closeFreeTimerModal();
-  }, { passive: true });
 }
 
 // ===== SHOP =====
@@ -3740,8 +3777,8 @@ function renderShop() {
             ${item.boughtAt ? `<div style="font-size:11px;color:var(--text-sub);margin-top:3px;">${item.boughtAt}</div>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="shop-badge bought-badge">已購買 ✓</span>
-            <button class="shop-btn delete" style="padding:6px 12px;font-size:12px;" onclick="deleteShopItem('${item.id}')">刪除</button>
+            <span class="shop-badge bought-badge">已購買 ${ic('check')}</span>
+            <button class="shop-btn delete" style="width:auto;white-space:nowrap;padding:6px 12px;font-size:12px;" onclick="deleteShopItem('${item.id}')">刪除</button>
           </div>
         </div>
       `;
@@ -3796,7 +3833,7 @@ function saveShopItem() {
   saveData(data);
   document.getElementById('add-shop-modal').classList.remove('open');
   openCoinModal();
-  showToast(isEdit ? `✏️ 已更新「${name}」` : `✨ 已新增「${name}」`);
+  showToast(isEdit ? `已更新「${name}」` : `已新增「${name}」`, isEdit ? 'pencil' : 'spark');
 }
 
 function confirmBuy(itemId) {
@@ -3823,13 +3860,16 @@ function executeBuy(itemId) {
   closeModal('buy-confirm-modal');
   document.getElementById('coin-modal-balance').textContent = (data.totalCoins || 0).toLocaleString();
   renderShop();
-  showToast(`🎉 成功購買「${item.name}」！`);
+  showToast(`成功購買「${item.name}」！`, 'bag');
 }
 
 function deleteShopItem(itemId) {
-  data.shopItems = data.shopItems.filter(x => x.id !== itemId);
-  saveData(data);
-  renderShop();
+  const item = data.shopItems.find(x => x.id === itemId);
+  askDelete(item.bought ? '刪除購買紀錄' : '刪除商品', item.name, item.bought ? '已花費的金幣不會退回。' : '這個商品會從商店移除。', () => {
+    data.shopItems = data.shopItems.filter(x => x.id !== itemId);
+    saveData(data);
+    renderShop();
+  });
 }
 
 function cancelTimer() {
@@ -3843,9 +3883,10 @@ function cancelTimer() {
   document.getElementById('timer-main-btn').onclick = toggleTimer;
 }
 
-function showToast(msg) {
+function showToast(msg, icon) {
   const t = document.getElementById('backup-toast');
   t.textContent = msg;
+  if (icon) t.insertAdjacentHTML('afterbegin', ic(icon) + ' ');
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
@@ -3915,7 +3956,7 @@ document.getElementById('set-pw-confirm').addEventListener('keydown', e => {
     <div id="cl-exec-items"></div>
     <div class="cl-exec-actions">
       <button class="cl-exec-cancel-btn" onclick="closeChecklistModal()">返回</button>
-      <button class="cl-exec-done-btn" id="cl-exec-done-btn" onclick="tryCompleteChecklist()">全部完成 ✓</button>
+      <button class="cl-exec-done-btn" id="cl-exec-done-btn" onclick="tryCompleteChecklist()">全部完成 <i data-ic="check"></i></button>
     </div>
   </div>
 </div>
