@@ -1059,7 +1059,8 @@
   .more-settings[open] summary .ic { transform: rotate(180deg); }
 
   /* ===== 今日頁緊湊版：一眼看到更多習慣 ===== */
-  .header { padding: calc(max(env(safe-area-inset-top), 8px) + 4px) 20px 8px; min-height: 52px; }
+  /* 頂部多留 16px：避開 iOS 狀態列下方的邊緣模糊（約到畫面 94px 處） */
+  .header { padding: calc(max(env(safe-area-inset-top), 8px) + 20px) 20px 8px; min-height: 68px; }
   #page-today .header { flex-direction: row; justify-content: space-between; }
   #page-today .home-title { position: absolute; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 600; letter-spacing: -.2px; }
   .edit-btn { font-size: 16px; }
