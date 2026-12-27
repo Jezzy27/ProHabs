@@ -31,7 +31,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { overflow-x: hidden; }
   body {
-    font-family: 'Noto Sans TC', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -382,12 +382,6 @@
     color: var(--hc-accent, var(--primary)); background: var(--hc-done, var(--primary-light));
     padding: 2px 7px; border-radius: 99px; margin-left: 8px;
     vertical-align: middle; opacity: 0.85;
-  }
-
-  /* Arrow connector */
-  .chain-arrow {
-    display: flex; justify-content: center; align-items: center;
-    margin: -2px 0 2px 0; color: var(--primary); opacity: 0.5;
   }
 
   /* Chain complete celebration */
@@ -791,7 +785,7 @@
     background: #fff;
     border-bottom: 1px solid #F0F4EE;
   }
-  .today-cal-panel.open { max-height: 440px; }
+  .today-cal-panel.open { max-height: 480px; }
   .today-cal-inner { padding: 0 16px 16px; }
   .today-cal-nav {
     display: flex; align-items: center; justify-content: space-between;
@@ -812,7 +806,16 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; aspect-ratio: 1; cursor: pointer;
   }
-  .today-cal-day.future { opacity: 0.3; pointer-events: none; }
+  .today-cal-day.future span { color: var(--text-sub); }
+  .today-cal-day.future:active { opacity: .5; }
+  .cal-dots { position: absolute; left: 0; right: 0; bottom: 17%; display: flex; justify-content: center; gap: 2.5px; }
+  .cal-dots i { width: 4.5px; height: 4.5px; border-radius: 50%; }
+  .cal-legend { margin-top: 10px; text-align: center; font-size: 12px; color: var(--text-sub); }
+  .plan-count { margin: -12px 0 8px; font-size: 13px; color: var(--text-sub); }
+  .plan-group { padding: 14px 0 4px; font-size: 13px; font-weight: 600; color: var(--text-sub); }
+  .plan-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: .5px solid var(--border); font-size: 16px; font-weight: 500; color: var(--text); }
+  .plan-row > i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .plan-row small { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--text-sub); white-space: nowrap; }
   .today-cal-day.empty { pointer-events: none; }
   .today-cal-day svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .today-cal-day span {
@@ -946,7 +949,7 @@
   /* ===== 與健身 App 同步的細節（動態、字級、圖示；配色沿用 ProHabs）===== */
   .ic { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex-shrink: 0; }
   .coin-display span, .coin-modal-balance, .coin-reward-earned, .reward-toast-amount, .stats-mini-num, .stat-streak-num,
-  .today-cal-day span, .timer-display, #progress-pct, .shop-item-price, .habit-elapsed-tag, .pending-notif-amount {
+  .today-cal-day span, .timer-display, .shop-item-price, .habit-elapsed-tag, .pending-notif-amount {
     font-family: var(--round); font-variant-numeric: tabular-nums;
   }
   /* 淡底色＋純白卡片＋右上角品牌色光暈 */
@@ -1056,32 +1059,40 @@
   .more-settings[open] summary .ic { transform: rotate(180deg); }
 
   /* ===== 今日頁緊湊版：一眼看到更多習慣 ===== */
-  .header { padding: max(env(safe-area-inset-top), 8px) 20px 8px; min-height: 48px; }
+  .header { padding: calc(max(env(safe-area-inset-top), 8px) + 4px) 20px 8px; min-height: 52px; }
   #page-today .header { flex-direction: row; justify-content: space-between; }
-  #page-today .date-nav-bar { position: absolute; left: 50%; transform: translateX(-50%); padding: 0; gap: 4px; white-space: nowrap; }
+  #page-today .home-title { position: absolute; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 600; letter-spacing: -.2px; }
+  .edit-btn { font-size: 16px; }
+  /* 日期是這一頁的大標，左右切換收在右側 */
+  .date-nav-bar { justify-content: flex-start; padding: 4px 16px 0 20px; gap: 4px; }
+  .today-date { flex: 1; text-align: left; font-size: 24px; font-weight: 700; letter-spacing: -.3px; line-height: 1.25; color: var(--text); }
+  .today-date::after { width: 7px; height: 7px; margin: 0 0 5px 10px; border-width: 0 2px 2px 0; color: var(--text-sub); }
+  .date-nav-btn { width: 36px; height: 36px; font-size: 18px; color: var(--text-sub); }
+  .habit-name, .pair-card-row .habit-name { font-size: 16px; font-weight: 500; letter-spacing: -.1px; }
+  .habit-target-tag { font-size: 12px; font-weight: 500; }
+  .chain-label { font-size: 13px; letter-spacing: 0; }
   .edit-head { width: 100%; }
   .coin-display { padding: 3px 11px 3px 7px; gap: 5px; }
   .coin-display span { font-size: 14px; }
   #page-today .scroll-area { padding-top: 0; }
-  .progress-bar-wrap { display: flex; align-items: center; gap: 10px; margin: 2px 20px 12px; font-size: 12px; color: var(--text-sub); }
+  .progress-bar-wrap { display: flex; align-items: center; gap: 14px; margin: 10px 20px 20px; font-size: 13px; color: var(--text-sub); }
   .progress-bar-wrap b { font-family: var(--round); font-weight: 600; font-variant-numeric: tabular-nums; }
   .progress-bar-wrap .progress-bar { flex: 1; height: 6px; }
-  .habit-card, .manage-item { min-height: 48px; padding: 8px 14px 8px 16px; gap: 10px; margin-bottom: 6px; border-radius: 14px; }
+  .habit-card, .manage-item { min-height: 54px; padding: 9px 14px 9px 18px; gap: 10px; margin-bottom: 8px; border-radius: 16px; }
   .manage-item { padding-right: 4px; }
-  .pair-card { border-radius: 14px; margin-bottom: 6px; }
-  .pair-card-row { min-height: 44px; padding: 6px 14px 6px 16px; }
+  .pair-card { border-radius: 16px; margin-bottom: 8px; }
+  .pair-card-row { min-height: 50px; padding: 7px 14px 7px 18px; }
   .pair-card-row .check-circle { width: 26px; height: 26px; }
   .pair-card-divider { height: 20px; }
   .habit-target-tag { margin-left: 6px; }
-  .chain-group { margin-bottom: 10px; padding-left: 11px; }
-  .chain-group::before { top: 24px; bottom: 6px; }
-  .chain-group .habit-card, .chain-group .pair-card { margin-bottom: 0; }
-  .chain-header { margin-bottom: 5px; }
-  .chain-arrow { margin: 0; height: 11px; }
-  .chain-arrow svg { width: 10px; height: 10px; }
+  .chain-group { margin-bottom: 16px; padding-left: 12px; }
+  .chain-group::before { top: 32px; bottom: 6px; }
+  .chain-group .habit-card, .chain-group .pair-card { margin-bottom: 8px; }
+  .chain-group > :last-child { margin-bottom: 0; }
+  .chain-header { margin-bottom: 9px; }
   .chain-complete-banner { padding: 7px 14px; margin-bottom: 6px; border-radius: 12px; }
   #today-list > .chain-group + .habit-card, #today-list > .chain-group + .pair-card,
-  #today-list > .habit-card + .chain-group, #today-list > .pair-card + .chain-group { margin-top: 10px; }
+  #today-list > .habit-card + .chain-group, #today-list > .pair-card + .chain-group { margin-top: 16px; }
   .chain-section-header { padding: 6px 12px 6px 10px; }
 
   /* 導覽列五格 */
@@ -1145,16 +1156,17 @@
 <div class="page active" id="page-today">
   <div class="header">
     <button class="edit-btn view-only" onclick="enterEdit()">編輯</button>
-    <div class="date-nav-bar view-only">
-      <button class="date-nav-btn" onclick="shiftViewDate(-1)"><i data-ic="left"></i></button>
-      <p class="today-date" id="today-date-display" onclick="toggleTodayCalendar()"></p>
-      <button class="date-nav-btn" onclick="shiftViewDate(1)"><i data-ic="right"></i></button>
-    </div>
+    <h1 class="view-only home-title">ProHabs</h1>
     <div class="coin-display view-only" id="coin-display" onclick="goPage('shop')">
       <img src="dollar.png" alt="coin" style="width:18px;height:18px;">
       <span id="coin-total">0</span>
     </div>
     <div class="edit-only edit-head"><h1>編輯習慣</h1><p>點一下設定，長按拖移</p></div>
+  </div>
+  <div class="date-nav-bar view-only">
+    <p class="today-date" id="today-date-display" onclick="toggleTodayCalendar()"></p>
+    <button class="date-nav-btn" onclick="shiftViewDate(-1)" aria-label="前一天"><i data-ic="left"></i></button>
+    <button class="date-nav-btn" onclick="shiftViewDate(1)" aria-label="後一天"><i data-ic="right"></i></button>
   </div>
   <!-- 月曆面板 -->
   <div class="today-cal-panel" id="today-cal-panel">
@@ -1165,14 +1177,14 @@
         <button onclick="changeTodayCal(1)"><i data-ic="right"></i></button>
       </div>
       <div class="today-cal-grid" id="today-cal-grid"></div>
+      <div class="cal-legend" id="today-cal-legend">圓點是只在特定日子做的習慣</div>
     </div>
   </div>
 
   <div class="scroll-area">
     <div class="progress-bar-wrap view-only">
-      <span>完成 <b id="progress-count">0/0</b></span>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-      <b id="progress-pct">0%</b>
+      <b id="progress-count">0/0</b>
     </div>
     <div id="today-list" class="view-only"></div>
     <div class="manage-list edit-only" id="manage-list"></div>
@@ -1942,6 +1954,7 @@ function exitEdit() {
   document.body.classList.remove('editing');
   haptic();
   renderToday();
+  if (todayCalOpen) renderTodayCalendar();
 }
 function openEditFromSettings() {
   goPage('today');
@@ -1986,6 +1999,16 @@ function getViewDateStr() {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
+// 某天要不要做這個習慣：看星期、結束日與暫停
+function isScheduledOn(h, dateStr) {
+  const days = h.days || [0,1,2,3,4,5,6];
+  if (!days.includes(new Date(dateStr + 'T00:00:00').getDay())) return false;
+  if (h.endDate && h.endDate < dateStr) return false;
+  if (h.paused && (!h.resumeDate || h.resumeDate > dateStr)) return false;
+  return true;
+}
+const isDaily = h => (h.days || [0,1,2,3,4,5,6]).length === 7;
+
 function renderToday() {
   updateCoinDisplay();
   const viewStr = getViewDateStr();
@@ -1999,19 +2022,11 @@ function renderToday() {
   else displayText = `${d.getMonth()+1}月${d.getDate()}日 週${dayNames[d.getDay()]}`;
   document.getElementById('today-date-display').textContent = displayText;
 
-  const dow = d.getDay();
-  const habits = data.habits.filter(h => {
-    const days = h.days || [0,1,2,3,4,5,6];
-    if (!days.includes(dow)) return false;
-    if (h.endDate && h.endDate < viewStr) return false;
-    if (h.paused && (!h.resumeDate || h.resumeDate > viewStr)) return false;
-    return true;
-  });
+  const habits = data.habits.filter(h => isScheduledOn(h, viewStr));
 
   const done = habits.filter(h => h.records[viewStr]).length;
   const total = habits.length;
   const pct = total ? Math.round(done/total*100) : 0;
-  document.getElementById('progress-pct').textContent = pct + '%';
   document.getElementById('progress-count').textContent = `${done}/${total}`;
   const fillEl = document.getElementById('progress-fill');
   fillEl.style.width = pct + '%';
@@ -2064,16 +2079,9 @@ function renderToday() {
       banner.id = 'banner-' + chain.id;
       group.appendChild(banner);
 
-      chainHabits.forEach((ch, idx) => {
+      chainHabits.forEach(ch => {
         if (renderedIds.has(ch.id)) return;
-        const beforeCount = group.childElementCount;
         renderHabitOrPair(ch, viewStr, chain.id, renderedIds, group);
-        if (idx > 0 && group.childElementCount > beforeCount) {
-          const arrow = document.createElement('div');
-          arrow.className = 'chain-arrow';
-          arrow.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`;
-          group.insertBefore(arrow, group.lastElementChild);
-        }
       });
 
       list.appendChild(group);
@@ -2296,6 +2304,7 @@ function renderTodayCalendar() {
     grid.appendChild(el);
   });
 
+  let hasDots = false;
   const firstDay = new Date(todayCalYear, todayCalMonth, 1).getDay();
   const daysInMonth = new Date(todayCalYear, todayCalMonth + 1, 0).getDate();
   const R = 45; // SVG circle radius
@@ -2339,11 +2348,18 @@ function renderTodayCalendar() {
       </svg>
       <span>${d}</span>`;
 
-    if (!isFuture) {
-      el.addEventListener('click', () => openDayDetail(dateStr, d));
+    if (isFuture) {
+      // 圓點只標「不是每天都做」的習慣，才看得出哪天不一樣
+      const special = data.habits.filter(h => !isDaily(h) && isScheduledOn(h, dateStr));
+      if (special.length) {
+        hasDots = true;
+        el.insertAdjacentHTML('beforeend', `<div class="cal-dots">${special.slice(0, 4).map(h => `<i style="background:${(HABIT_COLORS[h.color] || HABIT_COLORS.green).accent}"></i>`).join('')}</div>`);
+      }
     }
+    el.addEventListener('click', () => isFuture ? openDayPlan(dateStr) : openDayDetail(dateStr, d));
     grid.appendChild(el);
   }
+  document.getElementById('today-cal-legend').style.display = hasDots ? '' : 'none';
 }
 
 // ===== STATS PAGE =====
@@ -2528,6 +2544,23 @@ function openDayDetail(dateStr, day) {
   }
 
   document.getElementById('day-modal-list').innerHTML = html;
+  openModal('day-modal');
+}
+
+// 未來某天要做哪些習慣：特定日子才有的排前面
+function openDayPlan(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  document.getElementById('day-modal-title').textContent = `${d.getMonth()+1}月${d.getDate()}日 週${'日一二三四五六'[d.getDay()]}`;
+  const list = data.habits.filter(h => isScheduledOn(h, dateStr));
+  const row = h => {
+    const c = HABIT_COLORS[h.color] || HABIT_COLORS.green;
+    const chain = data.chains.find(x => x.id === h.chain);
+    return `<div class="plan-row"><i style="background:${c.accent}"></i><span style="--hc-accent:${c.accent};--hc-done:${c.done}">${h.name}${targetTag(h)}</span>${chain ? `<small>${chain.name}</small>` : ''}</div>`;
+  };
+  const group = (title, hs) => hs.length ? `<div class="plan-group">${title}</div>${hs.map(row).join('')}` : '';
+  document.getElementById('day-modal-list').innerHTML = list.length
+    ? `<div class="plan-count">${list.length} 個習慣</div>` + group('特定日子才做', list.filter(h => !isDaily(h))) + group('每天都做', list.filter(isDaily))
+    : `<div class="plan-row" style="justify-content:center;border:none;color:var(--text-sub)">這天沒有安排習慣</div>`;
   openModal('day-modal');
 }
 
