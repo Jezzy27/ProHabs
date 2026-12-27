@@ -68,20 +68,6 @@
   .reward-toast-reason { font-size: 11.5px; color: rgba(255,255,255,0.7); margin-top: 1px; }
 
   /* 金幣 Modal */
-  .coin-modal-overlay {
-    position: fixed; inset: 0; z-index: 800;
-    background: rgba(0,0,0,0.45); display: flex; align-items: flex-end;
-    justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s;
-  }
-  .coin-modal-overlay.open { opacity: 1; pointer-events: all; }
-  .coin-modal {
-    background: #FAFAFA; border-radius: 28px 28px 0 0; width: 100%; max-width: 430px;
-    max-height: 88vh; overflow-y: auto; padding: 0 0 40px;
-    transform: translateY(40px); transition: transform 0.3s ease;
-  }
-  .coin-modal-overlay.open .coin-modal { transform: translateY(0); }
-  .coin-modal-handle { width: 36px; height: 4px; background: #DDD; border-radius: 2px; margin: 14px auto 0; }
-  .coin-modal-header { text-align: center; padding: 20px 24px 16px; border-bottom: 1px solid #F0EDE8; }
   .coin-modal-balance { font-size: 40px; font-weight: 600; color: #92680A; letter-spacing: -2px; line-height: 1; }
   .coin-modal-balance-label { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
   .coin-modal-section { padding: 18px 20px 4px; }
@@ -91,31 +77,6 @@
   .earn-rule-label { font-weight: 600; color: rgba(0,0,0,0.55); }
   .earn-rule-sub { font-size: 11px; color: rgba(0,0,0,0.35); margin-top: 2px; }
   .earn-rule-amount { font-size: 12.5px; font-weight: 600; color: rgba(146,104,10,0.6); white-space: nowrap; margin-left: 12px; }
-
-  /* 首頁自由計時按鈕 */
-  .free-timer-fab {
-    width: 36px; height: 36px; border-radius: 99px;
-    background: #F0F0F0; border: none; cursor: pointer;
-    font-size: 22px; color: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
-    font-weight: 300; transition: background 0.15s;
-  }
-  .free-timer-fab:active { background: #E0E0E0; }
-
-  /* 自由計時 Mini Modal */
-  .ft-modal-overlay {
-    position: fixed; inset: 0; z-index: 800;
-    background: rgba(0,0,0,0.45); display: flex; align-items: flex-end;
-    justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s;
-  }
-  .ft-modal-overlay.open { opacity: 1; pointer-events: all; }
-  .ft-modal {
-    background: #FAFAFA; border-radius: 28px 28px 0 0; width: 100%; max-width: 430px;
-    padding: 0 20px 40px;
-    transform: translateY(40px); transition: transform 0.3s ease;
-  }
-  .ft-modal-overlay.open .ft-modal { transform: translateY(0); }
-  .ft-modal-handle { width: 36px; height: 4px; background: #DDD; border-radius: 2px; margin: 14px auto 12px; }
-  .ft-modal-title { font-size: 17px; font-weight: 500; color: var(--text); margin-bottom: 16px; text-align: center; }
 
   /* 金幣 Modal Tabs */
   .coin-modal-tabs {
@@ -143,12 +104,6 @@
     padding: 6px 14px; border-radius: 99px;
     border: 1.5px dashed rgba(0,0,0,0.2); font-size: 12px;
     color: rgba(0,0,0,0.35); cursor: pointer;
-  }
-  .free-timer-input {
-    width: 100%; box-sizing: border-box; border: none;
-    border-bottom: 1.5px solid rgba(0,0,0,0.1); background: transparent;
-    padding: 8px 2px; font-size: 15px; font-family: inherit;
-    outline: none; margin-bottom: 12px; color: rgba(0,0,0,0.7);
   }
   .free-timer-start-btn {
     width: 100%; padding: 13px; background: #2EAD5C; color: white;
@@ -302,8 +257,6 @@
   }
 
   /* ===== TODAY PAGE ===== */
-  .progress-bar-wrap { margin: 0 16px 12px; }
-  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 8px; font-weight: 500; }
   .progress-bar { height: 7px; background: rgba(255,194,0,0.12); border-radius: 99px; overflow: hidden; }
   .progress-fill { height: 100%; background: #FFC200; border-radius: 99px; transition: width 0.4s ease, background-color 0.4s ease; }
 
@@ -813,6 +766,8 @@
     transition: opacity 0.2s;
   }
   .timer-btn-main:active { opacity: 0.85; }
+  .timer-btn-main.running:not([style*="background"]) { background: rgba(255,255,255,0.12); }
+  .timer-overlay.milestone .timer-btn-main.running:not([style*="background"]) { background: rgba(46,173,92,0.14); color: #2EAD5C; }
   .timer-btn-early {
     background: none; border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.45);
     font-family: inherit; font-size: 13px; padding: 10px 24px; border-radius: 99px;
@@ -907,17 +862,6 @@
     color: var(--text-sub); font-family: inherit; font-size: 13px;
     cursor: pointer; display: block; text-align: center;
   }
-  .add-type-row { display: flex; gap: 6px; margin-bottom: 16px; justify-content: flex-start; }
-  .add-type-btn {
-    padding: 5px 14px; border-radius: 99px;
-    border: 1.5px solid var(--primary-light);
-    background: transparent; color: var(--text-sub);
-    font-size: 12px; font-weight: 500; cursor: pointer;
-    font-family: inherit; transition: all 0.15s;
-    flex: 0 0 auto;
-  }
-  .add-type-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-
   /* Checklist items editor in settings */
   .cl-items-list { margin: 8px 0; }
   .cl-item-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
@@ -926,9 +870,9 @@
   .cl-item-move-btn { width: 28px; height: 28px; border-radius: 8px; border: none; background: var(--primary-light); color: var(--primary); font-size: 14px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .cl-item-move-btn:disabled { opacity: 0.25; cursor: default; }
   .cl-item-del-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: #FFE5E5; color: #C62828; font-size: 18px; line-height: 1; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .cl-add-row { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-  .cl-add-input { width: 100%; }
-  .cl-add-confirm-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: var(--radius-btn); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .cl-add-row { display: flex; gap: 8px; margin-top: 4px; }
+  .cl-add-input { flex: 1; min-width: 0; }
+  .cl-add-confirm-btn { width: 50px; flex-shrink: 0; background: var(--primary-light); color: var(--primary); border: none; border-radius: var(--radius-btn); font-size: 20px; cursor: pointer; font-family: inherit; }
 
   /* Checklist execution modal */
   .cl-exec-overlay {
@@ -1016,15 +960,12 @@
   .header, .date-nav-bar, .today-cal-panel { background: none; border-bottom: none; }
   .today-cal-inner { background: var(--card); margin: 4px 16px 20px; padding: 0 12px 12px; border-radius: 16px; box-shadow: var(--shadow); }
   .today-cal-nav button { background: var(--bg); }
-  .free-timer-fab { background: var(--card); box-shadow: 0 1px 4px rgba(26,51,25,.16); }
   .modal .text-input, .modal .chain-select { background: var(--bg); box-shadow: none; }
   .cl-item-label { background: var(--bg); }
   /* 標題置中小字，把主角讓給內容 */
   .header { position: relative; flex-direction: column; justify-content: center; min-height: 60px; text-align: center; }
   .header h1, .header-text h1 { font-size: 14px; font-weight: 600; letter-spacing: 1px; }
   .header p, .header-text p { font-size: 12px; }
-  #page-today .header { flex-direction: row; justify-content: space-between; }
-  #page-today .header-text { position: absolute; left: 50%; transform: translateX(-50%); }
 
   /* 導覽列：全圓弧膠囊，選中底色會滑過去 */
   .bottom-nav { border-radius: 99px; padding: 6px 8px; box-shadow: var(--shadow-lg); }
@@ -1044,11 +985,11 @@
   .coin-modal-tabs .seg-pill { background: #fff; }
 
   /* 底部視窗：拉桿、完整滑入滑出 */
-  .sheet-grab, .coin-modal-handle, .ft-modal-handle { width: 38px; height: 5px; border-radius: 3px; background: rgba(26,51,25,.18); }
+  .sheet-grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(26,51,25,.18); }
   .sheet-grab { margin: -10px auto 14px; }
-  .modal, .coin-modal, .ft-modal, .cl-exec-modal { transform: translateY(100%); transition: transform .3s cubic-bezier(.25,.46,.45,.94); overscroll-behavior: contain; }
+  .modal, .cl-exec-modal { transform: translateY(100%); transition: transform .3s cubic-bezier(.25,.46,.45,.94); overscroll-behavior: contain; }
 
-  .modal-overlay.open .modal, .coin-modal-overlay.open .coin-modal, .ft-modal-overlay.open .ft-modal, .cl-exec-overlay.open .cl-exec-modal { transform: translateY(0); }
+  .modal-overlay.open .modal, .cl-exec-overlay.open .cl-exec-modal { transform: translateY(0); }
 
   /* 打卡：圓圈彈一下，勾勾畫出來 */
   .just .check-circle { animation: checkPop .5s cubic-bezier(.3,1.4,.5,1) both; }
@@ -1071,9 +1012,8 @@
 
   /* ===== 今日頁的編輯模式 ===== */
   .habit-card, .pair-card-row { -webkit-touch-callout: none; -webkit-user-select: none; }
-  .date-nav-bar { position: relative; }
   .edit-btn {
-    position: absolute; right: 16px; top: 0; height: 30px; padding: 0 12px; border: none; border-radius: 99px;
+    height: 32px; margin-left: -12px; padding: 0 12px; border: none; border-radius: 99px;
     background: none; color: var(--primary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .edit-btn:active { background: var(--primary-light); }
@@ -1081,7 +1021,6 @@
   body.editing .edit-only { display: block; animation: editIn .25s ease both; }
   body.editing #manage-list { padding-bottom: 70px; } /* 捲到底時不被＋蓋住 */
   body.editing .view-only { display: none !important; }
-  .edit-hint { text-align: center; font-size: 12px; color: var(--text-sub); line-height: 30px; padding-bottom: 14px; }
   body.editing .drag-handle, body.editing .chain-drag-handle { animation: editIn .3s ease .05s both; }
   @keyframes editIn { from { opacity: 0; } }
   .manage-item .drag-handle { color: var(--hc-accent, #C4B8B0); opacity: .55; }
@@ -1103,6 +1042,67 @@
   body.editing .fab { visibility: visible; scale: 1; opacity: 1; }
   .btn-del-habit { display: block; width: 100%; margin-top: 14px; padding: 12px; border: none; background: none; color: #E53935; font-family: inherit; font-size: 14px; cursor: pointer; }
   .empty-add { display: inline-block; margin-top: 16px; padding: 11px 24px; border: none; border-radius: 99px; background: var(--primary); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+  /* 完成方式 */
+  .opt { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .method-tabs { margin-bottom: 0; }
+  .method-hint { font-size: 12px; color: var(--text-sub); margin: 8px 4px 0; line-height: 1.5; }
+  .method-panel { display: none; margin-top: 10px; }
+  .method-panel.on { display: block; animation: editIn .25s ease both; }
+  .more-settings { margin-top: 20px; border-top: .5px solid var(--border); }
+  .more-settings summary { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 14px 0 6px; font-size: 13px; color: var(--text-sub); cursor: pointer; list-style: none; }
+  .more-settings summary::-webkit-details-marker { display: none; }
+  .more-settings summary .ic { transition: transform .25s ease; }
+  .more-settings[open] summary .ic { transform: rotate(180deg); }
+
+  /* ===== 今日頁緊湊版：一眼看到更多習慣 ===== */
+  .header { padding: max(env(safe-area-inset-top), 8px) 20px 8px; min-height: 48px; }
+  #page-today .header { flex-direction: row; justify-content: space-between; }
+  #page-today .date-nav-bar { position: absolute; left: 50%; transform: translateX(-50%); padding: 0; gap: 4px; white-space: nowrap; }
+  .edit-head { width: 100%; }
+  .coin-display { padding: 3px 11px 3px 7px; gap: 5px; }
+  .coin-display span { font-size: 14px; }
+  #page-today .scroll-area { padding-top: 0; }
+  .progress-bar-wrap { display: flex; align-items: center; gap: 10px; margin: 2px 20px 12px; font-size: 12px; color: var(--text-sub); }
+  .progress-bar-wrap b { font-family: var(--round); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .progress-bar-wrap .progress-bar { flex: 1; height: 6px; }
+  .habit-card, .manage-item { min-height: 48px; padding: 8px 14px 8px 16px; gap: 10px; margin-bottom: 6px; border-radius: 14px; }
+  .manage-item { padding-right: 4px; }
+  .pair-card { border-radius: 14px; margin-bottom: 6px; }
+  .pair-card-row { min-height: 44px; padding: 6px 14px 6px 16px; }
+  .pair-card-row .check-circle { width: 26px; height: 26px; }
+  .pair-card-divider { height: 20px; }
+  .habit-target-tag { margin-left: 6px; }
+  .chain-group { margin-bottom: 10px; padding-left: 11px; }
+  .chain-group::before { top: 24px; bottom: 6px; }
+  .chain-group .habit-card, .chain-group .pair-card { margin-bottom: 0; }
+  .chain-header { margin-bottom: 5px; }
+  .chain-arrow { margin: 0; height: 11px; }
+  .chain-arrow svg { width: 10px; height: 10px; }
+  .chain-complete-banner { padding: 7px 14px; margin-bottom: 6px; border-radius: 12px; }
+  #today-list > .chain-group + .habit-card, #today-list > .chain-group + .pair-card,
+  #today-list > .habit-card + .chain-group, #today-list > .pair-card + .chain-group { margin-top: 10px; }
+  .chain-section-header { padding: 6px 12px 6px 10px; }
+
+  /* 導覽列五格 */
+  .bottom-nav { gap: 0; padding: 6px; }
+  .nav-icon-wrap .ic { width: 20px; height: 20px; display: block; }
+
+  /* 計時頁 */
+  .timer-page { padding: 12px 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .tp-ring {
+    width: 200px; height: 200px; border-radius: 50%; border: 9px solid var(--primary-light); background: var(--card); box-shadow: var(--shadow-lg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: var(--primary); font-size: 24px; transition: transform .15s;
+  }
+  .tp-ring:active { transform: scale(.96); }
+  .tp-ring span { font-family: var(--round); font-size: 44px; font-weight: 600; letter-spacing: -1px; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+  .tp-card { width: 100%; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; }
+  .tp-card .text-input { background: var(--bg); box-shadow: none; }
+
+  /* 商店頁 */
+  .shop-balance { text-align: center; padding: 4px 0 2px; }
+  #page-shop .coin-modal-tabs { margin: 14px 16px 0; }
+  #page-shop .coin-modal-section { padding: 14px 16px 4px; }
 </style>
 </head>
 <body>
@@ -1144,21 +1144,17 @@
 <!-- ===== TODAY PAGE ===== -->
 <div class="page active" id="page-today">
   <div class="header">
-    <button class="free-timer-fab view-only" onclick="openFreeTimerModal()" title="自由計時">＋</button>
-    <div class="header-text"><h1 class="view-only">ProHabs</h1><h1 class="edit-only">編輯習慣</h1></div>
-    <div>
-      <div class="coin-display view-only" id="coin-display" onclick="openCoinModal()">
-        <img src="dollar.png" alt="coin" style="width:22px;height:22px;">
-        <span id="coin-total">0</span>
-      </div>
+    <button class="edit-btn view-only" onclick="enterEdit()">編輯</button>
+    <div class="date-nav-bar view-only">
+      <button class="date-nav-btn" onclick="shiftViewDate(-1)"><i data-ic="left"></i></button>
+      <p class="today-date" id="today-date-display" onclick="toggleTodayCalendar()"></p>
+      <button class="date-nav-btn" onclick="shiftViewDate(1)"><i data-ic="right"></i></button>
     </div>
-  </div>
-  <div class="edit-hint edit-only">點一下設定，長按拖移</div>
-  <div class="date-nav-bar view-only">
-    <button class="date-nav-btn" onclick="shiftViewDate(-1)"><i data-ic="left"></i></button>
-    <p class="today-date" id="today-date-display" onclick="toggleTodayCalendar()"></p>
-    <button class="date-nav-btn" onclick="shiftViewDate(1)"><i data-ic="right"></i></button>
-    <button class="edit-btn" onclick="enterEdit()">編輯</button>
+    <div class="coin-display view-only" id="coin-display" onclick="goPage('shop')">
+      <img src="dollar.png" alt="coin" style="width:18px;height:18px;">
+      <span id="coin-total">0</span>
+    </div>
+    <div class="edit-only edit-head"><h1>編輯習慣</h1><p>點一下設定，長按拖移</p></div>
   </div>
   <!-- 月曆面板 -->
   <div class="today-cal-panel" id="today-cal-panel">
@@ -1173,12 +1169,10 @@
   </div>
 
   <div class="scroll-area">
-    <div class="progress-bar-wrap card view-only" style="margin: 0 16px 12px;">
-      <div class="progress-label">
-        <span>今日進度</span>
-        <span id="progress-pct">0%</span>
-      </div>
+    <div class="progress-bar-wrap view-only">
+      <span>完成 <b id="progress-count">0/0</b></span>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <b id="progress-pct">0%</b>
     </div>
     <div id="today-list" class="view-only"></div>
     <div class="manage-list edit-only" id="manage-list"></div>
@@ -1194,6 +1188,53 @@
   <div class="scroll-area">
     <div id="stats-summary-row"></div>
     <div id="stats-habits-list"></div>
+  </div>
+</div>
+
+<!-- ===== TIMER PAGE ===== -->
+<div class="page" id="page-timer">
+  <div class="header"><h1>計時</h1><p>每分鐘 1 金幣，滿 2 分鐘就能領</p></div>
+  <div class="scroll-area timer-page">
+    <button class="tp-ring" onclick="startFreeTimer()" aria-label="開始計時"><span>0:00</span><i data-ic="play"></i></button>
+    <div class="tp-card">
+      <div class="settings-label" style="margin-top:0;">要做什麼 <span class="opt">（選填，長按可刪除項目）</span></div>
+      <div class="free-timer-tags" id="free-timer-tags"></div>
+      <input class="text-input" id="free-timer-input" placeholder="或自己輸入活動名稱" maxlength="20" style="width:100%;">
+    </div>
+    <button class="free-timer-start-btn" onclick="startFreeTimer()">開始計時</button>
+  </div>
+</div>
+
+<!-- ===== SHOP PAGE ===== -->
+<div class="page" id="page-shop">
+  <div class="header"><h1>商店</h1></div>
+  <div class="scroll-area">
+    <div class="shop-balance">
+      <div class="coin-modal-balance" id="coin-modal-balance">0</div>
+      <div class="coin-modal-balance-label"><img src="dollar.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">累積金幣</div>
+    </div>
+    <div class="coin-modal-tabs">
+      <button class="coin-modal-tab active" id="coin-tab-shop" onclick="switchCoinTab('shop')"><i data-ic="bag"></i> 商品</button>
+      <button class="coin-modal-tab" id="coin-tab-earn" onclick="switchCoinTab('earn')"><i data-ic="coin"></i> 賺幣方式</button>
+    </div>
+    <div class="coin-modal-tab-panel active" id="coin-panel-shop">
+      <div class="coin-modal-section">
+        <div id="shop-items-list"></div>
+        <button class="add-shop-btn" onclick="openAddShopItem()">＋ 新增商品</button>
+      </div>
+    </div>
+    <div class="coin-modal-tab-panel" id="coin-panel-earn">
+      <div class="coin-modal-section">
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">打勾一格</div><div class="earn-rule-sub">每打勾一個習慣格子</div></div><div class="earn-rule-amount">+10 金幣</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">今日全部完成</div><div class="earn-rule-sub">當天所有習慣 100% 完成</div></div><div class="earn-rule-amount">+50 金幣</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">今日完成 80% 以上</div><div class="earn-rule-sub">當天完成率達 80–99%</div></div><div class="earn-rule-amount">+20 金幣</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">計時打卡</div><div class="earn-rule-sub">每分鐘獲得 1 金幣</div></div><div class="earn-rule-amount">1 金幣/分</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">連續里程碑</div><div class="earn-rule-sub">3天 +10｜7天 +30｜14天 +80<br>30天 +200｜60天 +500｜100天 +1000</div></div><div class="earn-rule-amount">各一次</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">完美一週</div><div class="earn-rule-sub">週一到週日全部完成</div></div><div class="earn-rule-amount">+150 金幣</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">翻身獎勵</div><div class="earn-rule-sub">中斷 3 天以上後重新完成</div></div><div class="earn-rule-amount">+15 金幣</div></div>
+        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">月底結算</div><div class="earn-rule-sub">60%+ 得 100｜80%+ 得 250｜95%+ 得 500 金幣</div></div><div class="earn-rule-amount">每月</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1215,33 +1256,6 @@
   </svg>
 </button>
 <button class="edit-done" onclick="exitEdit()">完成</button>
-
-<!-- 新增 Modal -->
-<div class="modal-overlay" id="add-habit-modal">
-  <div class="modal">
-    <!-- Tab switcher -->
-    <div class="add-tabs">
-      <button class="add-tab active" id="tab-habit" onclick="switchAddTab('habit')">新增習慣</button>
-      <button class="add-tab" id="tab-chain" onclick="switchAddTab('chain')">新增鏈條</button>
-    </div>
-    <!-- 新增習慣 -->
-    <div id="add-panel-habit">
-      <div class="add-type-row">
-        <button class="add-type-btn active" id="add-type-normal" onclick="selectHabitType('normal')">一般習慣</button>
-        <button class="add-type-btn" id="add-type-checklist" onclick="selectHabitType('checklist')"><i data-ic="list"></i> 清單習慣</button>
-      </div>
-      <input class="text-input add-main-input" id="new-habit-name" placeholder="習慣名稱..." maxlength="30" style="width:100%;">
-      <button class="btn-confirm btn-confirm-full" onclick="addHabit()">新增習慣</button>
-      <button class="btn-add-cancel" onclick="closeModal('add-habit-modal')">取消</button>
-    </div>
-    <!-- 新增鏈條 -->
-    <div id="add-panel-chain" style="display:none;">
-      <input class="text-input add-main-input" id="new-chain-name" placeholder="鏈條名稱（例：早晨鏈）" maxlength="20" style="width:100%;">
-      <button class="btn-confirm btn-confirm-full" onclick="addChain()">新增鏈條</button>
-      <button class="btn-add-cancel" onclick="closeModal('add-habit-modal')">取消</button>
-    </div>
-  </div>
-</div>
 
 <!-- ===== SETTINGS PAGE ===== -->
 <div class="page" id="page-backup">
@@ -1352,7 +1366,7 @@
 
 <!-- Bottom Nav -->
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="switchPage('today',this)">
+  <button class="nav-item active" data-page="today" onclick="switchPage('today',this)">
     <div class="nav-icon-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -1360,7 +1374,15 @@
     </div>
     <span>今日</span>
   </button>
-  <button class="nav-item" onclick="switchPage('stats',this)">
+  <button class="nav-item" data-page="timer" onclick="switchPage('timer',this)">
+    <div class="nav-icon-wrap"><i data-ic="clock"></i></div>
+    <span>計時</span>
+  </button>
+  <button class="nav-item" data-page="shop" onclick="switchPage('shop',this)">
+    <div class="nav-icon-wrap"><i data-ic="bag"></i></div>
+    <span>商店</span>
+  </button>
+  <button class="nav-item" data-page="stats" onclick="switchPage('stats',this)">
     <div class="nav-icon-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
@@ -1368,7 +1390,7 @@
     </div>
     <span>統計</span>
   </button>
-  <button class="nav-item" onclick="switchPage('backup',this)">
+  <button class="nav-item" data-page="backup" onclick="switchPage('backup',this)">
     <div class="nav-icon-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"/>
@@ -1399,54 +1421,6 @@
     <button class="timer-btn-early" id="timer-early-btn" onclick="checkInAndClose()" style="display:none;">
       打卡完成
     </button>
-  </div>
-</div>
-
-<!-- 自由計時 Mini Modal -->
-<div class="ft-modal-overlay" id="ft-modal-overlay" onclick="closeFreeTimerModal()">
-  <div class="ft-modal" onclick="event.stopPropagation()">
-    <div class="ft-modal-handle"></div>
-    <div class="ft-modal-title">自由計時</div>
-    <div class="free-timer-tags" id="free-timer-tags"></div>
-    <input class="free-timer-input" id="free-timer-input" placeholder="活動名稱（選填）" maxlength="20">
-    <button class="free-timer-start-btn" onclick="startFreeTimer()">開始計時 · 1 金幣/分鐘</button>
-  </div>
-</div>
-
-<!-- 金幣 Modal -->
-<div class="coin-modal-overlay" id="coin-modal-overlay" onclick="closeCoinModal()">
-  <div class="coin-modal" onclick="event.stopPropagation()">
-    <div class="coin-modal-handle"></div>
-    <div class="coin-modal-header">
-      <div class="coin-modal-balance" id="coin-modal-balance">0</div>
-      <div class="coin-modal-balance-label"><img src="dollar.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">累積金幣</div>
-    </div>
-
-    <div class="coin-modal-tabs">
-      <button class="coin-modal-tab active" id="coin-tab-shop" onclick="switchCoinTab('shop')"><i data-ic="bag"></i> 商店</button>
-      <button class="coin-modal-tab" id="coin-tab-earn" onclick="switchCoinTab('earn')"><i data-ic="coin"></i> 賺幣方式</button>
-    </div>
-
-    <div class="coin-modal-tab-panel active" id="coin-panel-shop">
-      <div class="coin-modal-section">
-        <div id="shop-items-list"></div>
-        <button class="add-shop-btn" onclick="openAddShopItem()">＋ 新增商品</button>
-      </div>
-    </div>
-
-    <div class="coin-modal-tab-panel" id="coin-panel-earn">
-      <div class="coin-modal-section">
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">打勾一格</div><div class="earn-rule-sub">每打勾一個習慣格子</div></div><div class="earn-rule-amount">+10 金幣</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">今日全部完成</div><div class="earn-rule-sub">當天所有習慣 100% 完成</div></div><div class="earn-rule-amount">+50 金幣</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">今日完成 80% 以上</div><div class="earn-rule-sub">當天完成率達 80–99%</div></div><div class="earn-rule-amount">+20 金幣</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">計時打卡</div><div class="earn-rule-sub">每分鐘獲得 1 金幣</div></div><div class="earn-rule-amount">1 金幣/分</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">連續里程碑</div><div class="earn-rule-sub">3天 +10｜7天 +30｜14天 +80<br>30天 +200｜60天 +500｜100天 +1000</div></div><div class="earn-rule-amount">各一次</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">完美一週</div><div class="earn-rule-sub">週一到週日全部完成</div></div><div class="earn-rule-amount">+150 金幣</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">翻身獎勵</div><div class="earn-rule-sub">中斷 3 天以上後重新完成</div></div><div class="earn-rule-amount">+15 金幣</div></div>
-        <div class="earn-rule-item"><div class="earn-rule-left"><div class="earn-rule-label">月底結算</div><div class="earn-rule-sub">60%+ 得 100｜80%+ 得 250｜95%+ 得 500 金幣</div></div><div class="earn-rule-amount">每月</div></div>
-      </div>
-    </div>
-
   </div>
 </div>
 
@@ -1509,22 +1483,56 @@
 <!-- Toast -->
 <div class="backup-toast" id="backup-toast"></div>
 
-<!-- Habit Settings Modal -->
+<!-- 新增／編輯習慣（同一個視窗）-->
 <div class="modal-overlay" id="habit-settings-modal">
   <div class="modal">
-    <div class="modal-title">習慣設定</div>
+    <div class="modal-title" id="habit-modal-title">習慣設定</div>
+    <div class="add-tabs" id="habit-modal-tabs">
+      <button class="add-tab active" id="tab-habit" onclick="switchAddTab('habit')">新增習慣</button>
+      <button class="add-tab" id="tab-chain" onclick="switchAddTab('chain')">新增鏈條</button>
+    </div>
 
+    <div id="add-panel-habit">
     <div class="settings-label" style="margin-top:0">名稱</div>
     <input class="text-input" id="settings-name" placeholder="習慣名稱..." maxlength="30" style="width:100%;">
 
+    <div class="settings-label">完成方式</div>
+    <div class="add-tabs method-tabs" id="method-tabs">
+      <button class="add-tab" data-m="check" onclick="setMethod('check')">打勾</button>
+      <button class="add-tab" data-m="timer" onclick="setMethod('timer')">計時</button>
+      <button class="add-tab" data-m="count" onclick="setMethod('count')">數量</button>
+      <button class="add-tab" data-m="list" onclick="setMethod('list')">清單</button>
+    </div>
+    <div class="method-hint" id="method-hint"></div>
+    <div class="method-panel" data-m="timer">
+      <div class="target-row">
+        <input type="number" inputmode="numeric" class="text-input target-num-input" id="settings-timer-num" placeholder="10" min="1" max="999">
+        <select class="chain-select target-unit-select" id="settings-timer-unit">
+          <option value="分鐘">分鐘</option>
+          <option value="秒">秒</option>
+        </select>
+      </div>
+    </div>
+    <div class="method-panel" data-m="count">
+      <div class="target-row">
+        <input type="number" inputmode="numeric" class="text-input target-num-input" id="settings-count-num" placeholder="8" min="1" max="999">
+        <input class="text-input target-unit-select" id="settings-count-unit" placeholder="單位（杯、下、頁…）" maxlength="6" style="min-width:0;">
+      </div>
+    </div>
+    <div class="method-panel" data-m="list">
+      <div class="cl-items-list" id="cl-settings-items"></div>
+      <div class="cl-add-row">
+        <input class="text-input cl-add-input" id="cl-settings-new-item" placeholder="輸入一個項目..." maxlength="60">
+        <button class="cl-add-confirm-btn" onclick="addChecklistSettingsItem()">＋</button>
+      </div>
+      <label class="pause-toggle-wrap" style="margin-top:12px;">
+        <input type="checkbox" id="settings-cl-repeat">
+        <span class="pause-toggle-label">完成後可重新打勾重唸</span>
+      </label>
+    </div>
+
     <div class="settings-label">顏色</div>
     <div class="color-swatches" id="color-swatches"></div>
-
-    <div class="settings-label">鏈條 <span style="font-weight:400;text-transform:none;letter-spacing:0;">（選填）</span></div>
-    <select class="chain-select" id="settings-chain" style="width:100%;margin-bottom:4px;"></select>
-
-    <div class="settings-label">一起完成 <span style="font-weight:400;text-transform:none;letter-spacing:0;">（選填，兩個習慣並排同時做）</span></div>
-    <select class="chain-select" id="settings-pair" style="width:100%;margin-bottom:4px;"></select>
 
     <div class="settings-label">顯示天數</div>
     <div class="day-custom-row">
@@ -1537,56 +1545,46 @@
       <button class="day-toggle" data-d="0" onclick="toggleDay(0)">日</button>
     </div>
 
-    <div class="settings-label">目標量 <span style="font-weight:400;text-transform:none;letter-spacing:0;">（選填）</span></div>
-    <div class="target-row">
-      <input type="number" class="text-input target-num-input" id="settings-target-num" placeholder="數量" min="1" max="999">
-      <select class="chain-select target-unit-select" id="settings-target-unit">
-        <option value="分鐘">分鐘</option>
-        <option value="秒">秒</option>
-        <option value="單位">單位</option>
-      </select>
-    </div>
+    <div class="settings-label">鏈條 <span class="opt">（選填）</span></div>
+    <select class="chain-select" id="settings-chain" style="width:100%;"></select>
 
-    <div class="settings-label">截止日期 <span style="font-weight:400;text-transform:none;letter-spacing:0;">（選填，過了自動隱藏）</span></div>
-    <input type="date" class="settings-date-input" id="settings-enddate">
+    <div class="settings-label">一起完成 <span class="opt">（選填，兩個習慣同時做）</span></div>
+    <select class="chain-select" id="settings-pair" style="width:100%;"></select>
 
-    <div class="settings-label">暫時休息</div>
-    <div class="pause-row">
+    <details class="more-settings" id="more-settings">
+      <summary>更多設定 <i data-ic="down2"></i></summary>
+      <div class="settings-label" style="margin-top:4px;">截止日期 <span class="opt">（選填，過了自動隱藏）</span></div>
+      <input type="date" class="settings-date-input" id="settings-enddate">
+
+      <div class="settings-label">暫時休息</div>
       <label class="pause-toggle-wrap">
         <input type="checkbox" id="settings-paused" onchange="togglePauseSection()">
         <span class="pause-toggle-label">開啟休息模式</span>
       </label>
-    </div>
-    <div id="pause-resume-wrap" style="display:none; margin-top:8px;">
-      <div style="font-size:13px; color:var(--text-sub); margin-bottom:6px;">恢復日期（到了自動回來）</div>
-      <input type="date" class="settings-date-input" id="settings-resumedate">
-    </div>
-
-    <div class="settings-label">名稱更改紀錄</div>
-    <div id="settings-name-history"></div>
-
-    <!-- 清單習慣專屬區塊 -->
-    <div id="cl-settings-section" style="display:none;">
-      <div class="settings-label" style="margin-top:20px;">清單項目</div>
-      <div class="cl-items-list" id="cl-settings-items"></div>
-      <div class="cl-add-row">
-        <input class="text-input cl-add-input" id="cl-settings-new-item" placeholder="輸入一句話..." maxlength="60">
-        <button class="cl-add-confirm-btn" onclick="addChecklistSettingsItem()">新增</button>
+      <div id="pause-resume-wrap" style="display:none; margin-top:8px;">
+        <div style="font-size:13px; color:var(--text-sub); margin-bottom:6px;">恢復日期（到了自動回來）</div>
+        <input type="date" class="settings-date-input" id="settings-resumedate">
       </div>
-      <div class="settings-label" style="margin-top:16px;">重複閱讀</div>
-      <div class="pause-row">
-        <label class="pause-toggle-wrap">
-          <input type="checkbox" id="settings-cl-repeat">
-          <span class="pause-toggle-label">完成後可重新打勾重唸</span>
-        </label>
+
+      <div id="name-history-wrap">
+        <div class="settings-label">名稱更改紀錄</div>
+        <div id="settings-name-history"></div>
       </div>
-    </div>
+    </details>
 
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('habit-settings-modal')">取消</button>
-      <button class="btn-confirm" onclick="saveHabitSettings()">儲存</button>
+      <button class="btn-confirm" id="habit-save-btn" onclick="saveHabitSettings()">儲存</button>
     </div>
-    <button class="btn-del-habit" onclick="deleteFromSettings()">刪除這個習慣</button>
+    <button class="btn-del-habit" id="habit-del-btn" onclick="deleteFromSettings()">刪除這個習慣</button>
+    </div>
+
+    <!-- 新增鏈條 -->
+    <div id="add-panel-chain" style="display:none;">
+      <input class="text-input add-main-input" id="new-chain-name" placeholder="鏈條名稱（例：早晨鏈）" maxlength="20" style="width:100%;">
+      <button class="btn-confirm btn-confirm-full" onclick="addChain()">新增鏈條</button>
+      <button class="btn-add-cancel" onclick="closeModal('habit-settings-modal')">取消</button>
+    </div>
   </div>
 </div>
 
@@ -1713,6 +1711,7 @@ async function syncFromCloud() {
       renderSyncStatus();
       renderToday();
       if (editMode && !dragState) renderManage();
+      if (document.getElementById('page-shop').classList.contains('active')) renderShopPage();
     } else {
       // 第一次登入，把本地資料推上雲端
       await pushToCloud();
@@ -1817,6 +1816,7 @@ const ICONS = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
+  down2: '<path d="M6 9l6 6 6-6"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   link: '<path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/>',
@@ -1919,8 +1919,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.modal-overlay').forEach(bg => { const sh = bg.querySelector('.modal'); grab(sh); sheetDrag(bg, sh, () => closeModal(bg.id)); });
   const cl = document.getElementById('cl-exec-modal');
   grab(cl.firstElementChild); sheetDrag(cl, cl.firstElementChild, closeChecklistModal);
-  const coin = document.getElementById('coin-modal-overlay'); sheetDrag(coin, coin.firstElementChild, closeCoinModal);
-  const ft = document.getElementById('ft-modal-overlay'); sheetDrag(ft, ft.firstElementChild, closeFreeTimerModal);
   applyHaptic();
   syncPills(false);
 });
@@ -1946,8 +1944,7 @@ function exitEdit() {
   renderToday();
 }
 function openEditFromSettings() {
-  switchPage('today', document.querySelector('.nav-item'));
-  window.scrollTo(0, 0);
+  goPage('today');
   enterEdit();
 }
 // 今日頁長按卡片：進入編輯並直接拿起同一張，手指不用放開
@@ -1969,7 +1966,11 @@ function switchPage(name, btn) {
   if (name === 'today') { viewDateOffset = 0; todayEnter = true; renderToday(); }
   if (name === 'stats') renderStatsPage();
   if (name === 'backup') renderBackupInfo();
+  if (name === 'shop') renderShopPage();
+  if (name === 'timer') renderTimerPage();
+  window.scrollTo(0, 0);
 }
+function goPage(name) { switchPage(name, document.querySelector(`.nav-item[data-page="${name}"]`)); }
 
 // ===== TODAY PAGE =====
 let viewDateOffset = 0; // 0 = today, -1 = yesterday, +1 = tomorrow
@@ -2011,6 +2012,7 @@ function renderToday() {
   const total = habits.length;
   const pct = total ? Math.round(done/total*100) : 0;
   document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-count').textContent = `${done}/${total}`;
   const fillEl = document.getElementById('progress-fill');
   fillEl.style.width = pct + '%';
   if (todayEnter) { todayEnter = false; fillEl.classList.remove('grow'); void fillEl.offsetWidth; fillEl.classList.add('grow'); }
@@ -2128,8 +2130,8 @@ function makePairRow(h, dateStr, chainId) {
   row.className = 'pair-card-row' + (isDone ? ' done' : '') + (isDone && justToggled === h.id ? ' just' : '');
   row.dataset.habitId = h.id;
   row.style.cssText = `--hc-bg:${c.bg};--hc-done:${c.done};--hc-border:${c.border};--hc-accent:${c.accent};`;
-  const hasTimer = h.targetUnit === '分鐘' || h.targetUnit === '秒';
-  const targetLabel = h.targetNum && h.targetUnit ? `<span class="habit-target-tag">${h.targetNum} ${h.targetUnit}</span>` : '';
+  const hasTimer = methodOf(h) === 'timer';
+  const targetLabel = targetTag(h);
   const elapsedLabel = elapsed != null ? `<span class="habit-elapsed-tag">${fmtSecs(elapsed)}</span>` : '';
   row.innerHTML = `
     <div class="habit-name">${h.name}${targetLabel}</div>
@@ -2164,9 +2166,8 @@ function makeHabitCard(h, todayStr, chainId) {
   card.dataset.habitId = h.id;
   const c = HABIT_COLORS[h.color] || HABIT_COLORS.green;
   card.style.cssText = `--hc-bg:${c.bg};--hc-done:${c.done};--hc-border:${c.border};--hc-accent:${c.accent};`;
-  const hasTimer = h.targetUnit === '分鐘' || h.targetUnit === '秒';
-  const targetLabel = h.targetNum && h.targetUnit
-    ? `<span class="habit-target-tag">${h.targetNum} ${h.targetUnit}</span>` : '';
+  const hasTimer = methodOf(h) === 'timer';
+  const targetLabel = targetTag(h);
   const elapsedLabel = elapsed != null
     ? `<span class="habit-elapsed-tag">${fmtSecs(elapsed)}</span>` : '';
   const clBadge = isChecklist ? `<span class="cl-habit-badge">清單</span>` : '';
@@ -2629,6 +2630,16 @@ function renderManage() {
 
 }
 
+// 完成方式四選一：清單優先，其次看目標單位
+function methodOf(h) {
+  if (h.type === 'checklist') return 'list';
+  if (!h.targetNum || !h.targetUnit) return 'check';
+  return h.targetUnit === '分鐘' || h.targetUnit === '秒' ? 'timer' : 'count';
+}
+function targetTag(h) {
+  return ['timer', 'count'].includes(methodOf(h)) ? `<span class="habit-target-tag">${h.targetNum} ${h.targetUnit}</span>` : '';
+}
+
 // 今天不會出現的原因；今天有排就回傳空字串
 function offReason(h) {
   const t = today();
@@ -2648,7 +2659,7 @@ function makeManageItem(h) {
   item.style.cssText = `--hc-bg:${c.bg};--hc-done:${c.done};--hc-border:${c.border};--hc-accent:${c.accent};`;
   const partner = h.pairedWith ? data.habits.find(x => x.id === h.pairedWith) : null;
   item.innerHTML = `
-    <div class="habit-name">${h.type === 'checklist' ? '<span class="cl-habit-badge">清單</span>' : ''}${h.name}${partner ? `<span class="pair-tag">${ic('bolt')} ${partner.name}</span>` : ''}</div>
+    <div class="habit-name">${h.type === 'checklist' ? '<span class="cl-habit-badge">清單</span>' : ''}${h.name}${targetTag(h)}${partner ? `<span class="pair-tag">${ic('bolt')} ${partner.name}</span>` : ''}</div>
     ${off ? `<span class="off-tag">${off}</span>` : ''}
     <div class="drag-handle">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -2864,45 +2875,13 @@ function switchAddTab(tab) {
   document.getElementById('tab-chain').classList.toggle('active', tab === 'chain');
   document.getElementById('add-panel-habit').style.display = tab === 'habit' ? 'block' : 'none';
   document.getElementById('add-panel-chain').style.display = tab === 'chain' ? 'block' : 'none';
-  const focusId = tab === 'habit' ? 'new-habit-name' : 'new-chain-name';
+  const focusId = tab === 'habit' ? 'settings-name' : 'new-chain-name';
   syncPills(true);
   setTimeout(() => document.getElementById(focusId).focus(), 50);
 }
 
-let newHabitType = 'normal';
+function openAddModal() { openHabitForm(null); }
 
-function selectHabitType(type) {
-  newHabitType = type;
-  document.getElementById('add-type-normal').classList.toggle('active', type === 'normal');
-  document.getElementById('add-type-checklist').classList.toggle('active', type === 'checklist');
-}
-
-function openAddModal() {
-  document.getElementById('new-habit-name').value = '';
-  document.getElementById('new-chain-name').value = '';
-  newHabitType = 'normal';
-  selectHabitType('normal');
-  switchAddTab('habit');
-  document.getElementById('add-habit-modal').classList.add('open');
-  setTimeout(() => document.getElementById('new-habit-name').focus(), 300);
-}
-
-// Add habit
-function addHabit() {
-  const nameEl = document.getElementById('new-habit-name');
-  const name = nameEl.value.trim();
-  if (!name) { nameEl.focus(); return; }
-  const id = 'h_' + Date.now();
-  const isChecklist = newHabitType === 'checklist';
-  data.habits.push({ id, name, chain: null, color: 'green', days: [0,1,2,3,4,5,6], endDate: null, pairedWith: null, nameHistory: [{ name, changedAt: today() }], records: {}, type: isChecklist ? 'checklist' : 'normal', checklistItems: isChecklist ? [] : null });
-  saveData(data);
-  nameEl.value = '';
-  closeModal('add-habit-modal');
-  renderManage();
-  setTimeout(() => openHabitSettings(id), 320);
-}
-
-// Add chain
 function addChain() {
   const nameEl = document.getElementById('new-chain-name');
   const name = nameEl.value.trim();
@@ -2910,7 +2889,7 @@ function addChain() {
   data.chains.push({ id: 'chain_' + Date.now(), name });
   saveData(data);
   nameEl.value = '';
-  closeModal('add-habit-modal');
+  closeModal('habit-settings-modal');
   renderManage();
 }
 
@@ -2918,15 +2897,55 @@ function addChain() {
 let settingsHabitId = null;
 let settingsDays = [0,1,2,3,4,5,6];
 let settingsColor = 'green';
+let settingsMethod = 'check';
+let settingsItems = []; // 清單項目的草稿，按儲存才寫回習慣
 
-function openHabitSettings(id) {
+const METHOD_HINTS = {
+  check: '點一下就完成',
+  timer: '卡片上會多一顆播放鍵，可以計時打卡',
+  count: '卡片上會標出數量，做完點一下完成',
+  list: '點開逐項打勾，全部勾完才算完成'
+};
+function setMethod(m, animate = true) {
+  settingsMethod = m;
+  document.querySelectorAll('#method-tabs .add-tab').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+  document.querySelectorAll('.method-panel').forEach(p => p.classList.toggle('on', p.dataset.m === m));
+  document.getElementById('method-hint').textContent = METHOD_HINTS[m];
+  syncPills(animate);
+  if (animate) haptic();
+}
+
+function openHabitSettings(id) { openHabitForm(id); }
+
+// id 為 null＝新增
+function openHabitForm(id) {
   settingsHabitId = id;
-  const h = data.habits.find(x => x.id === id);
+  const isNew = !id;
+  const h = data.habits.find(x => x.id === id) || { name: '', nameHistory: [] };
+  document.getElementById('habit-modal-title').style.display = isNew ? 'none' : '';
+  document.getElementById('habit-modal-tabs').style.display = isNew ? '' : 'none';
+  document.getElementById('habit-del-btn').style.display = isNew ? 'none' : '';
+  document.getElementById('name-history-wrap').style.display = isNew ? 'none' : '';
+  document.getElementById('habit-save-btn').textContent = isNew ? '新增' : '儲存';
+  document.getElementById('new-chain-name').value = '';
+  document.getElementById('tab-habit').classList.add('active');
+  document.getElementById('tab-chain').classList.remove('active');
+  document.getElementById('add-panel-habit').style.display = 'block';
+  document.getElementById('add-panel-chain').style.display = 'none';
   document.getElementById('settings-name').value = h.name;
   settingsColor = h.color || 'green';
   settingsDays = h.days ? [...h.days] : [0,1,2,3,4,5,6];
-  document.getElementById('settings-target-num').value = h.targetNum || '';
-  document.getElementById('settings-target-unit').value = h.targetUnit || '分鐘';
+  const isTime = h.targetUnit === '分鐘' || h.targetUnit === '秒';
+  document.getElementById('settings-timer-num').value = isTime ? h.targetNum || '' : '';
+  document.getElementById('settings-timer-unit').value = isTime ? h.targetUnit : '分鐘';
+  document.getElementById('settings-count-num').value = isTime ? '' : h.targetNum || '';
+  document.getElementById('settings-count-unit').value = isTime ? '' : h.targetUnit || '';
+  settingsItems = [...(h.checklistItems || [])];
+  document.getElementById('cl-settings-new-item').value = '';
+  document.getElementById('settings-cl-repeat').checked = !!h.allowRepeat;
+  renderChecklistItemsEditor();
+  setMethod(methodOf(h), false);
+  document.getElementById('more-settings').open = !!(h.endDate || h.paused);
   document.getElementById('settings-enddate').value = h.endDate || '';
   document.getElementById('settings-paused').checked = !!h.paused;
   document.getElementById('settings-resumedate').value = h.resumeDate || '';
@@ -2961,34 +2980,25 @@ function openHabitSettings(id) {
     ).join('');
   }
 
-  // Show/hide checklist section
-  const isChecklist = h.type === 'checklist';
-  const clSection = document.getElementById('cl-settings-section');
-  clSection.style.display = isChecklist ? 'block' : 'none';
-  if (isChecklist) {
-    document.getElementById('settings-cl-repeat').checked = !!h.allowRepeat;
-    renderChecklistItemsEditor(h);
-  }
-
   openModal('habit-settings-modal');
   document.querySelector('#habit-settings-modal .modal').scrollTop = 0;
-  setTimeout(() => document.getElementById('settings-name').focus(), 350);
+  if (isNew) setTimeout(() => document.getElementById('settings-name').focus(), 350); // 編輯時不自動跳鍵盤
 }
 
-function renderChecklistItemsEditor(h) {
-  const items = h.checklistItems || [];
+function renderChecklistItemsEditor() {
   const container = document.getElementById('cl-settings-items');
   container.innerHTML = '';
-  items.forEach((text, idx) => {
+  settingsItems.forEach((text, idx) => {
     const row = document.createElement('div');
     row.className = 'cl-item-row';
     row.innerHTML = `
       <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},-1)" ${idx === 0 ? 'disabled' : ''}>${ic('up')}</button>
-      <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},1)" ${idx === items.length - 1 ? 'disabled' : ''}>${ic('down')}</button>
-      <div class="cl-item-label">${text}</div>
+      <button class="cl-item-move-btn" onclick="moveChecklistItem(${idx},1)" ${idx === settingsItems.length - 1 ? 'disabled' : ''}>${ic('down')}</button>
+      <div class="cl-item-label"></div>
       <button class="cl-item-del-btn" onclick="removeChecklistSettingsItem(${idx})">×</button>
     `;
     const label = row.querySelector('.cl-item-label');
+    label.textContent = text;
     label.addEventListener('click', () => {
       const input = document.createElement('input');
       input.className = 'cl-item-edit-input';
@@ -2996,12 +3006,9 @@ function renderChecklistItemsEditor(h) {
       input.maxLength = 60;
       label.replaceWith(input);
       input.focus();
-      const save = () => {
-        const newText = input.value.trim();
-        if (newText && newText !== text) h.checklistItems[idx] = newText;
-        renderChecklistItemsEditor(h);
-      };
-      input.addEventListener('blur', save);
+      // 邊打邊存進草稿，直接按儲存也不會漏掉
+      input.addEventListener('input', () => { settingsItems[idx] = input.value.trim() || text; });
+      input.addEventListener('blur', renderChecklistItemsEditor);
       input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
     });
     container.appendChild(row);
@@ -3009,31 +3016,24 @@ function renderChecklistItemsEditor(h) {
 }
 
 function moveChecklistItem(idx, dir) {
-  const h = data.habits.find(x => x.id === settingsHabitId);
-  if (!h || !h.checklistItems) return;
-  const items = h.checklistItems;
   const target = idx + dir;
-  if (target < 0 || target >= items.length) return;
-  [items[idx], items[target]] = [items[target], items[idx]];
-  renderChecklistItemsEditor(h);
+  if (target < 0 || target >= settingsItems.length) return;
+  [settingsItems[idx], settingsItems[target]] = [settingsItems[target], settingsItems[idx]];
+  renderChecklistItemsEditor();
 }
 
 function addChecklistSettingsItem() {
   const input = document.getElementById('cl-settings-new-item');
   const text = input.value.trim();
-  if (!text || !settingsHabitId) return;
-  const h = data.habits.find(x => x.id === settingsHabitId);
-  if (!h.checklistItems) h.checklistItems = [];
-  h.checklistItems.push(text);
+  if (!text) return;
+  settingsItems.push(text);
   input.value = '';
-  renderChecklistItemsEditor(h);
+  renderChecklistItemsEditor();
 }
 
 function removeChecklistSettingsItem(idx) {
-  const h = data.habits.find(x => x.id === settingsHabitId);
-  if (!h || !h.checklistItems) return;
-  h.checklistItems.splice(idx, 1);
-  renderChecklistItemsEditor(h);
+  settingsItems.splice(idx, 1);
+  renderChecklistItemsEditor();
 }
 
 function togglePauseSection() {
@@ -3067,7 +3067,20 @@ function renderDayToggles() {
 
 function saveHabitSettings() {
   const newName = document.getElementById('settings-name').value.trim();
-  if (!newName || !settingsHabitId) return;
+  const need = (el, msg) => { showToast(msg); document.getElementById(el).focus(); };
+  if (!newName) return need('settings-name', '請填寫習慣名稱');
+  const m = settingsMethod;
+  const num = m === 'timer' || m === 'count' ? parseInt(document.getElementById(`settings-${m}-num`).value) : 0;
+  if (m === 'timer' && !(num > 0)) return need('settings-timer-num', '請填寫時間');
+  if (m === 'count' && !(num > 0)) return need('settings-count-num', '請填寫數量');
+  if (m === 'list') addChecklistSettingsItem(); // 打好還沒按＋的也算
+  if (m === 'list' && !settingsItems.length) return need('cl-settings-new-item', '請至少新增一個項目');
+
+  const isNew = !settingsHabitId;
+  if (isNew) {
+    settingsHabitId = 'h_' + Date.now();
+    data.habits.push({ id: settingsHabitId, name: newName, pairedWith: null, nameHistory: [{ name: newName, changedAt: today() }], records: {} });
+  }
   const h = data.habits.find(x => x.id === settingsHabitId);
   if (h.name !== newName) {
     h.name = newName;
@@ -3075,21 +3088,26 @@ function saveHabitSettings() {
   }
   h.color = settingsColor;
   h.days = settingsDays.length ? settingsDays : [0,1,2,3,4,5,6];
-  const tNum = parseInt(document.getElementById('settings-target-num').value);
-  const tUnit = document.getElementById('settings-target-unit').value;
-  h.targetNum = tNum > 0 ? tNum : null;
-  h.targetUnit = tNum > 0 ? tUnit : null;
+  // 換成別的方式時，清單項目會留著，之後換回來還在
+  h.type = m === 'list' ? 'checklist' : 'normal';
+  h.checklistItems = settingsItems.length ? settingsItems : null;
+  h.allowRepeat = document.getElementById('settings-cl-repeat').checked;
+  if (m !== 'list') {
+    h.targetNum = num || null;
+    h.targetUnit = m === 'timer' ? document.getElementById('settings-timer-unit').value
+      : m === 'count' ? document.getElementById('settings-count-unit').value.trim() || '次' : null;
+  }
   h.endDate = document.getElementById('settings-enddate').value || null;
   h.paused = document.getElementById('settings-paused').checked;
   h.resumeDate = h.paused ? (document.getElementById('settings-resumedate').value || null) : null;
   h.chain = document.getElementById('settings-chain').value || null;
   setPair(h, document.getElementById('settings-pair').value);
-  if (h.type === 'checklist') h.allowRepeat = document.getElementById('settings-cl-repeat').checked;
   saveData(data);
   closeModal('habit-settings-modal');
   renderManage();
   haptic();
-  showToast('已儲存', 'check');
+  showToast(isNew ? `已新增「${newName}」` : '已儲存', 'check');
+  if (isNew) document.querySelector(`#manage-list [data-habit-id="${h.id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 // Delete
@@ -3240,6 +3258,7 @@ function openTimer(habitId, habitName, targetSecs, targetLabel) {
   document.getElementById('timer-habit-name').textContent = habitName;
   document.getElementById('timer-subtitle').textContent = timerTargetLabel ? `目標 ${timerTargetLabel}` : '計時中';
   document.getElementById('timer-hint').textContent = '開始就是成功，先做做看！';
+  document.getElementById('timer-early-btn').textContent = '打卡完成'; // 自由計時會改成「領取金幣」
   document.getElementById('timer-display').textContent = '0:00';
   document.getElementById('timer-ring-progress').style.strokeDashoffset = CIRCUMFERENCE;
   document.getElementById('timer-early-btn').style.display = 'none';
@@ -3260,8 +3279,9 @@ function toggleTimer() {
   } else {
     timerStartWallTime = Date.now() - timerElapsed * 1000;
     timerRunning = true;
+    btn.classList.add('running');
     btn.innerHTML = ic('pause');
-    btn.style.background = 'rgba(255,255,255,0.12)';
+    btn.style.background = ''; // 執行中的顏色交給 .running，深色與白色畫面各有一組
     timerInterval = setInterval(timerTick, 1000);
   }
 }
@@ -3363,7 +3383,7 @@ function closeCoinReward() {
 }
 
 function updateCoinDisplay() {
-  document.getElementById('coin-total').textContent = (data.totalCoins || 0).toLocaleString();
+  ['coin-total', 'coin-modal-balance'].forEach(id => { document.getElementById(id).textContent = (data.totalCoins || 0).toLocaleString(); });
 }
 
 // ===== REWARD SYSTEM =====
@@ -3588,7 +3608,7 @@ function startFreeTimer() {
   const input = document.getElementById('free-timer-input');
   const name = (input ? input.value.trim() : '') || freeTimerSelectedTag || '自由計時';
   timerMode = 'free';
-  closeFreeTimerModal();
+  document.activeElement?.blur();
   timerHabitId = null;
   timerTargetSecs = 0;
   timerTargetLabel = '';
@@ -3610,22 +3630,18 @@ function startFreeTimer() {
   btn.onclick = toggleTimer;
   document.getElementById('timer-overlay').classList.remove('milestone');
   document.getElementById('timer-overlay').classList.add('open');
+  haptic();
+  toggleTimer(); // 按了開始就直接跑，不用再按一次
 }
 
-// ===== FREE TIMER MODAL =====
-function openFreeTimerModal() {
+// ===== TIMER PAGE =====
+function renderTimerPage() {
   freeTimerSelectedTag = null;
+  document.getElementById('free-timer-input').value = '';
   renderFreeTimerTags();
-  const input = document.getElementById('free-timer-input');
-  if (input) input.value = '';
-  document.getElementById('ft-modal-overlay').classList.add('open');
 }
 
-function closeFreeTimerModal() {
-  document.getElementById('ft-modal-overlay').classList.remove('open');
-}
-
-// ===== COIN MODAL =====
+// ===== SHOP PAGE =====
 function switchCoinTab(tab) {
   ['shop', 'earn'].forEach(t => {
     document.getElementById('coin-tab-' + t).classList.toggle('active', t === tab);
@@ -3634,15 +3650,10 @@ function switchCoinTab(tab) {
   syncPills(true);
 }
 
-function openCoinModal() {
-  document.getElementById('coin-modal-balance').textContent = (data.totalCoins || 0).toLocaleString();
+function renderShopPage() {
+  updateCoinDisplay();
   renderShop();
   switchCoinTab('shop');
-  document.getElementById('coin-modal-overlay').classList.add('open');
-}
-
-function closeCoinModal() {
-  document.getElementById('coin-modal-overlay').classList.remove('open');
 }
 
 // ===== SHOP =====
@@ -3720,7 +3731,6 @@ function openAddShopItem() {
   document.getElementById('shop-item-price').value = '';
   document.querySelector('#add-shop-modal .add-shop-title').textContent = '新增商品';
   document.querySelector('#add-shop-modal .add-shop-confirm').textContent = '新增';
-  closeCoinModal();
   document.getElementById('add-shop-modal').classList.add('open');
   setTimeout(() => document.getElementById('shop-item-name').focus(), 350);
 }
@@ -3733,14 +3743,13 @@ function openEditShopItem(itemId) {
   document.getElementById('shop-item-price').value = item.price;
   document.querySelector('#add-shop-modal .add-shop-title').textContent = '編輯商品';
   document.querySelector('#add-shop-modal .add-shop-confirm').textContent = '儲存';
-  closeCoinModal();
   document.getElementById('add-shop-modal').classList.add('open');
   setTimeout(() => document.getElementById('shop-item-name').focus(), 350);
 }
 
 function closeAddShopItem() {
   document.getElementById('add-shop-modal').classList.remove('open');
-  openCoinModal();
+  renderShopPage();
 }
 
 function saveShopItem() {
@@ -3757,7 +3766,7 @@ function saveShopItem() {
   editingShopItemId = null;
   saveData(data);
   document.getElementById('add-shop-modal').classList.remove('open');
-  openCoinModal();
+  renderShopPage();
   showToast(isEdit ? `已更新「${name}」` : `已新增「${name}」`, isEdit ? 'pencil' : 'spark');
 }
 
@@ -3783,7 +3792,6 @@ function executeBuy(itemId) {
   saveData(data);
   updateCoinDisplay();
   closeModal('buy-confirm-modal');
-  document.getElementById('coin-modal-balance').textContent = (data.totalCoins || 0).toLocaleString();
   renderShop();
   showToast(`成功購買「${item.name}」！`, 'bag');
 }
@@ -3818,14 +3826,18 @@ function showToast(msg, icon) {
 
 // Modal helpers
 function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m.contains(document.activeElement)) document.activeElement.blur(); // 收起手機鍵盤
+  m.classList.remove('open');
+}
 document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
 });
 
 // Enter key for inputs
-document.getElementById('new-habit-name').addEventListener('keydown', e => { if (e.key === 'Enter') addHabit(); });
-document.getElementById('settings-name').addEventListener('keydown', e => { if (e.key === 'Enter') saveHabitSettings(); });
+document.getElementById('cl-settings-new-item').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) addChecklistSettingsItem(); });
+document.getElementById('settings-name').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.target.blur(); });
 
 // 手機螢幕解鎖後立即同步計時器 + 雲端同步
 document.addEventListener('visibilitychange', () => {
