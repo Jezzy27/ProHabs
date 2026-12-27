@@ -516,22 +516,6 @@
   /* ===== MANAGE PAGE ===== */
   .manage-list { margin: 0 16px; }
 
-  /* 長按配對視覺（管理頁） */
-  .manage-item.pair-selected {
-    border: 2px solid #FFC200 !important;
-    box-shadow: 0 0 0 3px rgba(255,194,0,0.3) !important;
-    background: #FFFDF0 !important;
-    transition: all 0.2s;
-  }
-  #pair-select-hint {
-    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-    z-index: 999; white-space: nowrap;
-    padding: 10px 18px;
-    background: rgba(255,248,210,0.97); border: 1.5px solid rgba(255,194,0,0.5);
-    border-radius: 99px; font-size: 13px; color: #92680A;
-    text-align: center; font-weight: 600;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-  }
   .pair-tag {
     display: inline-flex; align-items: center; gap: 3px;
     font-size: 10px; padding: 2px 7px; border-radius: 99px;
@@ -606,22 +590,16 @@
   .chain-mgmt-chip button { width: 20px; height: 20px; border-radius: 50%; border: none; background: rgba(46,173,92,0.2); color: var(--primary); font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
 
   .manage-item {
-    background: var(--card); border-radius: var(--radius-card);
-    box-shadow: var(--shadow); padding: 16px 4px 16px 16px;
-    margin-bottom: 10px;
-    display: flex; align-items: flex-start; gap: 0;
-    user-select: none; -webkit-user-select: none;
-    transition: box-shadow 0.2s, opacity 0.2s, transform 0.15s;
-    position: relative;
-    touch-action: pan-y;
+    background: var(--hc-bg, var(--card)); border-radius: 16px; box-shadow: var(--shadow);
+    padding: 16px 6px 16px 18px; margin-bottom: 8px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; position: relative;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y;
+    transition: transform .15s;
   }
+  .manage-item:active { transform: scale(.985); }
+  .manage-item.off { opacity: .55; }
   /* 獨立習慣（非鏈條內）加外框以示區別 */
-  #manage-list > .manage-item {
-    border: 1.5px solid #C2DCCA;
-  }
-  .manage-item.dragging {
-    opacity: 0.4; transform: scale(0.98);
-  }
+  #manage-list > .manage-item { border: 1.5px solid var(--hc-border, #C2DCCA); }
   .drop-indicator {
     height: 3px; background: var(--primary); border-radius: 99px;
     margin: -2px 4px; position: relative; z-index: 10; pointer-events: none;
@@ -642,9 +620,7 @@
   .manage-item-body { flex: 1; min-width: 0; }
   .manage-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .manage-item-name { font-size: 14.5px; font-weight: 500; flex: 1; padding-top: 2px; }
-  .tappable-name { cursor: pointer; border-bottom: 1.5px dashed #B0D4B8; display: inline; padding-bottom: 1px; }
   .manage-item-chain { font-size: 11px; color: var(--primary); background: var(--primary-light); padding: 3px 8px; border-radius: 99px; margin-top: 6px; display: inline-block; }
-  .manage-btns { display: flex; gap: 6px; flex-shrink: 0; }
   .btn-sm {
     padding: 5px 10px; border-radius: 8px; border: none; font-family: inherit;
     font-size: 12px; font-weight: 500; cursor: pointer; transition: opacity 0.2s;
@@ -1092,6 +1068,41 @@
   .sw.on, .pause-toggle-wrap input[type=checkbox]:checked { background: var(--primary); }
   .sw.on::after, .pause-toggle-wrap input[type=checkbox]:checked::after { transform: translateX(18px); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
+
+  /* ===== 今日頁的編輯模式 ===== */
+  .habit-card, .pair-card-row { -webkit-touch-callout: none; -webkit-user-select: none; }
+  .date-nav-bar { position: relative; }
+  .edit-btn {
+    position: absolute; right: 16px; top: 0; height: 30px; padding: 0 12px; border: none; border-radius: 99px;
+    background: none; color: var(--primary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .edit-btn:active { background: var(--primary-light); }
+  .edit-only { display: none; }
+  body.editing .edit-only { display: block; animation: editIn .25s ease both; }
+  body.editing #manage-list { padding-bottom: 70px; } /* 捲到底時不被＋蓋住 */
+  body.editing .view-only { display: none !important; }
+  .edit-hint { text-align: center; font-size: 12px; color: var(--text-sub); line-height: 30px; padding-bottom: 14px; }
+  body.editing .drag-handle, body.editing .chain-drag-handle { animation: editIn .3s ease .05s both; }
+  @keyframes editIn { from { opacity: 0; } }
+  .manage-item .drag-handle { color: var(--hc-accent, #C4B8B0); opacity: .55; }
+  .off-tag { font-size: 11px; font-weight: 500; color: var(--text-sub); flex-shrink: 0; }
+  .chain-section-header { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .chain-empty { margin: 4px 0 8px; padding: 12px; border: 2px dashed rgba(46,173,92,.3); border-radius: 14px; text-align: center; font-size: 12px; color: var(--text-sub); }
+  /* 導覽列滑下去，換成「完成」 */
+  .bottom-nav { transition: translate .35s cubic-bezier(.25,.8,.3,1); }
+  body.editing .bottom-nav { translate: 0 calc(100% + 40px + env(safe-area-inset-bottom)); }
+  .edit-done {
+    position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 100;
+    width: calc(100% - 40px); max-width: 390px; height: 54px; border: none; border-radius: 99px;
+    background: var(--grad); color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(46,173,92,.35); transform: translateX(-50%);
+    translate: 0 calc(100% + 40px + env(safe-area-inset-bottom)); transition: translate .35s cubic-bezier(.34,1.25,.5,1); visibility: hidden;
+  }
+  body.editing .edit-done { translate: 0 0; visibility: visible; }
+  .fab { visibility: hidden; scale: .5; opacity: 0; transition: scale .3s cubic-bezier(.34,1.56,.64,1), opacity .2s, transform .15s; }
+  body.editing .fab { visibility: visible; scale: 1; opacity: 1; }
+  .btn-del-habit { display: block; width: 100%; margin-top: 14px; padding: 12px; border: none; background: none; color: #E53935; font-family: inherit; font-size: 14px; cursor: pointer; }
+  .empty-add { display: inline-block; margin-top: 16px; padding: 11px 24px; border: none; border-radius: 99px; background: var(--primary); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -1133,19 +1144,21 @@
 <!-- ===== TODAY PAGE ===== -->
 <div class="page active" id="page-today">
   <div class="header">
-    <button class="free-timer-fab" onclick="openFreeTimerModal()" title="自由計時">＋</button>
-    <div class="header-text"><h1>ProHabs</h1></div>
+    <button class="free-timer-fab view-only" onclick="openFreeTimerModal()" title="自由計時">＋</button>
+    <div class="header-text"><h1 class="view-only">ProHabs</h1><h1 class="edit-only">編輯習慣</h1></div>
     <div>
-      <div class="coin-display" id="coin-display" onclick="openCoinModal()">
+      <div class="coin-display view-only" id="coin-display" onclick="openCoinModal()">
         <img src="dollar.png" alt="coin" style="width:22px;height:22px;">
         <span id="coin-total">0</span>
       </div>
     </div>
   </div>
-  <div class="date-nav-bar">
+  <div class="edit-hint edit-only">點一下設定，長按拖移</div>
+  <div class="date-nav-bar view-only">
     <button class="date-nav-btn" onclick="shiftViewDate(-1)"><i data-ic="left"></i></button>
     <p class="today-date" id="today-date-display" onclick="toggleTodayCalendar()"></p>
     <button class="date-nav-btn" onclick="shiftViewDate(1)"><i data-ic="right"></i></button>
+    <button class="edit-btn" onclick="enterEdit()">編輯</button>
   </div>
   <!-- 月曆面板 -->
   <div class="today-cal-panel" id="today-cal-panel">
@@ -1160,14 +1173,15 @@
   </div>
 
   <div class="scroll-area">
-    <div class="progress-bar-wrap card" style="margin: 0 16px 12px;">
+    <div class="progress-bar-wrap card view-only" style="margin: 0 16px 12px;">
       <div class="progress-label">
         <span>今日進度</span>
         <span id="progress-pct">0%</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
     </div>
-    <div id="today-list"></div>
+    <div id="today-list" class="view-only"></div>
+    <div class="manage-list edit-only" id="manage-list"></div>
   </div>
 </div>
 
@@ -1194,23 +1208,13 @@
   </div>
 </div>
 
-<!-- ===== MANAGE PAGE ===== -->
-<div class="page" id="page-manage">
-  <div class="header">
-    <div class="header-text"><h1>管理習慣</h1><p>新增、改名、設定堆疊鏈條</p><p style="margin-top:4px;font-size:12px;color:var(--text-sub);">長按習慣可配對，一起完成才算達標</p></div>
-  </div>
-  <div class="scroll-area">
-    <div id="pair-select-hint" style="display:none;"></div>
-    <div class="manage-list" id="manage-list"></div>
-
-  </div>
-  <!-- FAB -->
-  <button class="fab" onclick="openAddModal()">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-    </svg>
-  </button>
-</div>
+<!-- 編輯模式：新增與完成 -->
+<button class="fab" onclick="openAddModal()">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+</button>
+<button class="edit-done" onclick="exitEdit()">完成</button>
 
 <!-- 新增 Modal -->
 <div class="modal-overlay" id="add-habit-modal">
@@ -1250,7 +1254,7 @@
       <div class="settings-section">
         <div class="settings-section-label">習慣</div>
         <div class="settings-group">
-          <div class="settings-row" onclick="document.querySelectorAll('.nav-item')[2].click()">
+          <div class="settings-row" onclick="openEditFromSettings()">
             <div class="settings-row-icon"><i data-ic="list"></i></div>
             <div class="settings-row-body">
               <div class="settings-row-title">習慣管理</div>
@@ -1363,14 +1367,6 @@
       </svg>
     </div>
     <span>統計</span>
-  </button>
-  <button class="nav-item" onclick="switchPage('manage',this)">
-    <div class="nav-icon-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
-      </svg>
-    </div>
-    <span>管理</span>
   </button>
   <button class="nav-item" onclick="switchPage('backup',this)">
     <div class="nav-icon-wrap">
@@ -1527,6 +1523,9 @@
     <div class="settings-label">鏈條 <span style="font-weight:400;text-transform:none;letter-spacing:0;">（選填）</span></div>
     <select class="chain-select" id="settings-chain" style="width:100%;margin-bottom:4px;"></select>
 
+    <div class="settings-label">一起完成 <span style="font-weight:400;text-transform:none;letter-spacing:0;">（選填，兩個習慣並排同時做）</span></div>
+    <select class="chain-select" id="settings-pair" style="width:100%;margin-bottom:4px;"></select>
+
     <div class="settings-label">顯示天數</div>
     <div class="day-custom-row">
       <button class="day-toggle" data-d="1" onclick="toggleDay(1)">一</button>
@@ -1587,6 +1586,7 @@
       <button class="btn-cancel" onclick="closeModal('habit-settings-modal')">取消</button>
       <button class="btn-confirm" onclick="saveHabitSettings()">儲存</button>
     </div>
+    <button class="btn-del-habit" onclick="deleteFromSettings()">刪除這個習慣</button>
   </div>
 </div>
 
@@ -1712,6 +1712,7 @@ async function syncFromCloud() {
       markSynced();
       renderSyncStatus();
       renderToday();
+      if (editMode && !dragState) renderManage();
     } else {
       // 第一次登入，把本地資料推上雲端
       await pushToCloud();
@@ -1928,6 +1929,37 @@ let todayEnter = true;   // 進入今日頁時進度條才從 0 長出，打卡�
 let justToggled = null;  // 剛打卡的習慣：重畫後播打勾動畫
 
 // ===== NAVIGATION =====
+// ===== 編輯模式 =====
+let editMode = false;
+function enterEdit() {
+  if (editMode) return;
+  editMode = true;
+  if (todayCalOpen) toggleTodayCalendar();
+  document.body.classList.add('editing');
+  renderManage();
+}
+function exitEdit() {
+  if (!editMode || dragState) return;
+  editMode = false;
+  document.body.classList.remove('editing');
+  haptic();
+  renderToday();
+}
+function openEditFromSettings() {
+  switchPage('today', document.querySelector('.nav-item'));
+  window.scrollTo(0, 0);
+  enterEdit();
+}
+// 今日頁長按卡片：進入編輯並直接拿起同一張，手指不用放開
+function editFromCard(id, y) {
+  enterEdit();
+  const item = document.querySelector(`#manage-list [data-habit-id="${id}"]`);
+  if (!item) return;
+  const r = item.getBoundingClientRect();
+  window.scrollBy(0, r.top + r.height / 2 - y); // 盡量讓卡片留在手指下
+  startDrag(item, 'habit', y);
+}
+
 function switchPage(name, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1936,7 +1968,6 @@ function switchPage(name, btn) {
   syncPills(true);
   if (name === 'today') { viewDateOffset = 0; todayEnter = true; renderToday(); }
   if (name === 'stats') renderStatsPage();
-  if (name === 'manage') renderManage();
   if (name === 'backup') renderBackupInfo();
 }
 
@@ -2002,7 +2033,7 @@ function renderToday() {
   const renderedChains = new Set();
   const habitIdSet = new Set(habits.map(h => h.id));
 
-  // Render in data.habits order (same as manage page): chain group appears at position of first habit
+  // Render in data.habits order (same as edit mode): chain group appears at position of first habit
   data.habits.forEach(h => {
     if (!habitIdSet.has(h.id)) return;
     if (renderedIds.has(h.id)) return;
@@ -2051,7 +2082,7 @@ function renderToday() {
   });
 
   if (habits.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('sprout')}</div>還沒有習慣<br>去管理頁面新增吧！</div>`;
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('sprout')}</div>還沒有習慣<br><button class="empty-add" onclick="openEditFromSettings();openAddModal()">新增習慣</button></div>`;
   }
 }
 
@@ -2113,6 +2144,7 @@ function makePairRow(h, dateStr, chainId) {
       openTimer(h.id, h.name, targetSecs, `${h.targetNum} ${h.targetUnit}`);
     });
   }
+  bindHold(row, 450, y => editFromCard(h.id, y));
   row.addEventListener('click', e => { addRipple(row, e); toggleHabit(h.id, dateStr, chainId); });
   return row;
 }
@@ -2159,6 +2191,7 @@ function makeHabitCard(h, todayStr, chainId) {
       openTimer(h.id, h.name, targetSecs, `${h.targetNum} ${h.targetUnit}`);
     });
   }
+  bindHold(card, 450, y => editFromCard(h.id, y));
   card.addEventListener('click', (e) => {
     addRipple(card, e);
     if (isChecklist && !isDone) {
@@ -2387,7 +2420,7 @@ function renderStatsPage() {
   list.innerHTML = '';
 
   if (data.habits.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('sprout')}</div>還沒有習慣<br>去管理頁面新增吧！</div>`;
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('sprout')}</div>還沒有習慣<br><button class="empty-add" onclick="openEditFromSettings();openAddModal()">新增習慣</button></div>`;
     return;
   }
 
@@ -2555,7 +2588,7 @@ function renderManage() {
     section.innerHTML = `
       <div class="chain-section-header">
         <span class="chain-section-name">${ic('link')} ${chain.name}</span>
-        <button class="btn-sm btn-delete" style="background:rgba(255,255,255,0.2);color:white;border:none;" onclick="deleteChain('${chain.id}')">刪</button>
+        <button class="btn-sm btn-delete" style="background:rgba(255,255,255,0.2);color:white;border:none;" onclick="deleteChain('${chain.id}')">刪除</button>
         <div class="chain-drag-handle">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg>
         </div>
@@ -2568,11 +2601,12 @@ function renderManage() {
     data.habits.filter(x => x.chain === chain.id).forEach(ch => innerList.appendChild(makeManageItem(ch)));
     if (innerList.children.length === 0) {
       const hint = document.createElement('div');
-      hint.style.cssText = 'padding:10px 4px;font-size:13px;color:rgba(255,255,255,0.6);';
-      hint.textContent = '（從習慣設定指定此鏈條）';
+      hint.className = 'chain-empty';
+      hint.textContent = '把習慣拖到這裡';
       innerList.appendChild(hint);
     }
     section.appendChild(innerList);
+    bindHold(section.querySelector('.chain-section-header'), DRAG_HOLD_MS, y => startDrag(section, 'chain', y));
     list.appendChild(section);
   }
 
@@ -2593,34 +2627,29 @@ function renderManage() {
     if (!seenChains.has(chain.id)) renderChainSection(chain);
   });
 
-  initDragDrop();
-  initChainDrag();
-  initManagePairDrag();
+}
+
+// 今天不會出現的原因；今天有排就回傳空字串
+function offReason(h) {
+  const t = today();
+  if (h.endDate && h.endDate < t) return '已結束';
+  if (h.paused && (!h.resumeDate || h.resumeDate > t)) return '休息中';
+  const days = h.days || [0,1,2,3,4,5,6];
+  if (days.includes(new Date().getDay())) return '';
+  return '週' + [1,2,3,4,5,6,0].filter(d => days.includes(d)).map(d => '日一二三四五六'[d]).join('');
 }
 
 function makeManageItem(h) {
   const item = document.createElement('div');
-  const isPaused = h.paused && (!h.resumeDate || h.resumeDate > today());
-  item.className = 'manage-item';
+  const off = offReason(h);
+  const c = HABIT_COLORS[h.color] || HABIT_COLORS.green;
+  item.className = 'manage-item' + (off ? ' off' : '');
   item.dataset.habitId = h.id;
-  if (isPaused) item.style.opacity = '0.5';
-
+  item.style.cssText = `--hc-bg:${c.bg};--hc-done:${c.done};--hc-border:${c.border};--hc-accent:${c.accent};`;
   const partner = h.pairedWith ? data.habits.find(x => x.id === h.pairedWith) : null;
-  const pairLabel = partner ? `<span style="font-size:11px;color:#92680A;font-weight:600;margin-left:6px;">${ic('bolt')} ${partner.name}</span>` : '';
-  const clManageBadge = h.type === 'checklist' ? `<span class="cl-manage-badge">清單</span>` : '';
-
   item.innerHTML = `
-    <div class="manage-item-body">
-      <div class="manage-item-top">
-        <div class="manage-item-name tappable-name" onclick="openHabitSettings('${h.id}')">
-          <span class="habit-color-dot" style="background:${(HABIT_COLORS[h.color]||HABIT_COLORS.green).accent}"></span>${h.name}${isPaused ? ' <span style="font-size:11px;color:#F59E0B;font-weight:700;">休息中</span>' : ''}${pairLabel}${clManageBadge}
-        </div>
-        <div class="manage-btns">
-          ${partner ? `<button class="btn-sm" style="background:rgba(255,194,0,0.2);color:#92680A;border:none;" onclick="unpairHabit('${h.id}')">解配</button>` : ''}
-          <button class="btn-sm btn-delete" onclick="openDelete('${h.id}')">刪</button>
-        </div>
-      </div>
-    </div>
+    <div class="habit-name">${h.type === 'checklist' ? '<span class="cl-habit-badge">清單</span>' : ''}${h.name}${partner ? `<span class="pair-tag">${ic('bolt')} ${partner.name}</span>` : ''}</div>
+    ${off ? `<span class="off-tag">${off}</span>` : ''}
     <div class="drag-handle">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/>
@@ -2629,91 +2658,9 @@ function makeManageItem(h) {
       </svg>
     </div>
   `;
+  item.addEventListener('click', () => openHabitSettings(h.id));
+  bindHold(item, DRAG_HOLD_MS, y => startDrag(item, 'habit', y));
   return item;
-}
-
-
-
-// ===== MANAGE PAGE LONG-PRESS-TO-PAIR =====
-let pairSelectId = null;
-let pairLongPressTimer = null;
-
-function initManagePairDrag() {
-  document.querySelectorAll('#manage-list .manage-item').forEach(item => {
-    const id = item.dataset.habitId;
-    if (!id) return;
-
-    // Long press → enter pair mode (first selection)
-    item.addEventListener('touchstart', e => {
-      if (e.target.closest('.drag-handle') || e.target.closest('.manage-btns')) return;
-      pairLongPressFired = false; // reset for each new touch sequence
-      const startX = e.touches[0].clientX;
-      const startY = e.touches[0].clientY;
-      clearTimeout(pairLongPressTimer);
-      const cancelOnMove = me => {
-        const dx = me.touches[0].clientX - startX;
-        const dy = me.touches[0].clientY - startY;
-        if (Math.sqrt(dx*dx + dy*dy) > 8) {
-          clearTimeout(pairLongPressTimer);
-          item.removeEventListener('touchmove', cancelOnMove);
-        }
-      };
-      item.addEventListener('touchmove', cancelOnMove, { passive: true });
-      const cancelOnEnd = () => {
-        clearTimeout(pairLongPressTimer);
-        item.removeEventListener('touchmove', cancelOnMove);
-        item.removeEventListener('touchend', cancelOnEnd);
-        item.removeEventListener('touchcancel', cancelOnEnd);
-      };
-      item.addEventListener('touchend', cancelOnEnd, { passive: true });
-      item.addEventListener('touchcancel', cancelOnEnd, { passive: true });
-      pairLongPressTimer = setTimeout(() => {
-        item.removeEventListener('touchmove', cancelOnMove);
-        item.removeEventListener('touchend', cancelOnEnd);
-        item.removeEventListener('touchcancel', cancelOnEnd);
-        onPairLongPress(id, item);
-      }, 450);
-    }, { passive: true });
-
-    // Tap → second selection (only when pair mode is active)
-    item.addEventListener('click', e => {
-      if (!pairSelectId) return;
-      if (pairLongPressFired) return; // ignore the click from the same touch that triggered long press
-      if (e.target.closest('.manage-btns')) return;
-      onPairTap(id);
-    });
-  });
-}
-
-let pairLongPressFired = false; // true from long-press fire until next touchstart
-
-function onPairLongPress(id, item) {
-  if (pairSelectId) return;
-  pairSelectId = id;
-  haptic();
-  pairLongPressFired = true; // mark: next click belongs to this touch, ignore it
-  document.querySelectorAll('#manage-list .manage-item').forEach(el => el.classList.remove('pair-selected'));
-  item.classList.add('pair-selected');
-  const hint = document.getElementById('pair-select-hint');
-  if (hint) { hint.innerHTML = ic('bolt') + ' 點另一個習慣來配對，或再點同一個取消'; hint.style.display = 'block'; }
-}
-
-function onPairTap(id) {
-  if (!pairSelectId) return;
-  if (pairSelectId === id) {
-    clearPairSelect();
-  } else {
-    executePair(pairSelectId, id);
-    clearPairSelect();
-  }
-}
-
-function clearPairSelect() {
-  clearTimeout(pairLongPressTimer); // cancel any pending long-press timer (fixes ghost reappear)
-  pairSelectId = null;
-  document.querySelectorAll('#manage-list .manage-item').forEach(el => el.classList.remove('pair-selected'));
-  const hint = document.getElementById('pair-select-hint');
-  if (hint) hint.style.display = 'none';
 }
 
 // ===== CHECKLIST MODAL =====
@@ -2780,69 +2727,61 @@ function closeChecklistModal() {
   clExecHabitId = null; clExecDateStr = null; clExecChainId = null; clExecChecked = []; clExecIsRepeat = false;
 }
 
-// executePair now re-renders manage page
-function executePair(idA, idB) {
-  const a = data.habits.find(x => x.id === idA);
-  const b = data.habits.find(x => x.id === idB);
-  if (!a || !b) return;
-  if (a.pairedWith) { const old = data.habits.find(x => x.id === a.pairedWith); if (old) old.pairedWith = null; }
-  if (b.pairedWith) { const old = data.habits.find(x => x.id === b.pairedWith); if (old) old.pairedWith = null; }
-  a.pairedWith = b.id;
-  b.pairedWith = a.id;
-  saveData(data);
-  renderManage();
-  showToast(`已配對：${a.name} + ${b.name}`, 'bolt');
+// 設定配對對象（空值＝解除）；雙方原本的配對會一併解開
+function setPair(h, partnerId) {
+  const find = id => data.habits.find(x => x.id === id);
+  if ((h.pairedWith || null) === (partnerId || null)) return;
+  const partner = partnerId ? find(partnerId) : null;
+  [h, partner].forEach(x => { const old = x && x.pairedWith && find(x.pairedWith); if (old) old.pairedWith = null; });
+  h.pairedWith = partner ? partner.id : null;
+  if (partner) partner.pairedWith = h.id;
 }
 
-function unpairHabit(id) {
-  const h = data.habits.find(x => x.id === id);
-  if (!h || !h.pairedWith) return;
-  const partner = data.habits.find(x => x.id === h.pairedWith);
-  if (partner) partner.pairedWith = null;
-  h.pairedWith = null;
-  saveData(data);
-  renderManage();
-  showToast('已解除配對');
-}
-
-// ===== DRAG & DROP (Touch) =====
 let dragState = null;
 
-// 長按把手 0.25 秒拿起；期間手指滑超過 8px 就當成捲動
+// 長按拿起；期間手指滑超過 8px 就當成捲動
 const DRAG_HOLD_MS = 250;
 let dragHold = null;
+let eatClickUntil = 0; // 長按或拖完放手時，瀏覽器補發的點擊要忽略
 function cancelDragHold() { if (dragHold) clearTimeout(dragHold.timer); dragHold = null; }
+document.addEventListener('click', e => { if (dragState || Date.now() < eatClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
 
-function initDragDrop() { document.querySelectorAll('#manage-list .drag-handle').forEach(h => bindDragHandle(h, 'habit')); }
-function initChainDrag() { document.querySelectorAll('#manage-list .chain-drag-handle').forEach(h => bindDragHandle(h, 'chain')); }
-
-function bindDragHandle(handle, kind) {
-  handle.addEventListener('touchstart', e => {
-    cancelDragHold();
-    if (dragState || e.touches.length !== 1) return;
+// 觸控事件會一直送到一開始按下的元素，所以今日卡片長按進入編輯後，同一根手指能繼續拖
+function bindHold(el, ms, onHold) {
+  let mine = false; // 這次拖移是不是由這個元素開始的
+  el.addEventListener('touchstart', e => {
+    cancelDragHold(); mine = false;
+    if (dragState || e.touches.length !== 1 || e.target.closest('button')) return;
     const { clientX: x, clientY: y } = e.touches[0];
-    dragHold = { x, y, timer: setTimeout(() => { dragHold = null; if (handle.isConnected) startDrag(handle, kind, y); }, DRAG_HOLD_MS) };
+    dragHold = { x, y, timer: setTimeout(() => { dragHold = null; if (el.isConnected && !dragState) { mine = true; onHold(y); } }, ms) };
   }, { passive: true });
-  handle.addEventListener('touchmove', e => {
+  el.addEventListener('touchmove', e => {
     const t = e.touches[0];
-    if (dragState) {
+    if (mine && dragState) {
       if (e.cancelable) e.preventDefault();
-      if (dragState.done) return;
-      dragState.y = t.clientY;
-      dragState.ghost.style.top = (t.clientY - dragState.offY) + 'px';
-      placeDropIndicator();
+      moveDrag(t.clientY);
     } else if (dragHold && Math.hypot(t.clientX - dragHold.x, t.clientY - dragHold.y) > 8) cancelDragHold();
   }, { passive: false });
-  handle.addEventListener('touchend', () => { cancelDragHold(); endDrag(true); });
-  handle.addEventListener('touchcancel', () => { cancelDragHold(); endDrag(false); });
-  handle.addEventListener('contextmenu', e => e.preventDefault());
+  const end = commit => { cancelDragHold(); if (mine) { mine = false; endDrag(commit); } };
+  el.addEventListener('touchend', () => end(true));
+  el.addEventListener('touchcancel', () => end(false));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+function moveDrag(y) {
+  const d = dragState;
+  if (d.done) return;
+  if (!d.moved && Math.abs(y - d.y0) < 6) return; // 只是按住沒移動，不改順序
+  d.moved = true;
+  d.y = y;
+  d.ghost.style.top = (y - d.offY) + 'px';
+  placeDropIndicator();
 }
 
 // 被拿起時看得到的部分：習慣是整張卡片，鏈條是標題列
 function dragFace(item, kind) { return kind === 'chain' ? item.querySelector('.chain-section-header') : item; }
 
-function startDrag(handle, kind, y) {
-  const item = handle.closest(kind === 'chain' ? '.chain-section' : '.manage-item');
+function startDrag(item, kind, y) {
   const face = dragFace(item, kind), r = face.getBoundingClientRect();
   const ghost = face.cloneNode(true);
   ghost.classList.add('drag-ghost');
@@ -2851,9 +2790,8 @@ function startDrag(handle, kind, y) {
   const indicator = document.createElement('div');
   indicator.className = 'drop-indicator';
   item.classList.add('drag-source');
-  dragState = { kind, item, ghost, indicator, y, offY: y - r.top, slot: null, raf: 0, done: false };
+  dragState = { kind, item, ghost, indicator, y, y0: y, offY: y >= r.top && y <= r.bottom ? y - r.top : r.height / 2, slot: null, raf: 0, moved: false, done: false };
   haptic();
-  placeDropIndicator();
   dragState.raf = requestAnimationFrame(dragAutoScroll);
 }
 
@@ -2878,7 +2816,7 @@ function placeDropIndicator() {
 function dragAutoScroll() {
   if (!dragState || dragState.done) return;
   const edge = 80, top = edge, bottom = window.innerHeight - 90 - edge, y = dragState.y;
-  const v = y < top ? -Math.min(1, (top - y) / edge) : y > bottom ? Math.min(1, (y - bottom) / edge) : 0;
+  const v = !dragState.moved ? 0 : y < top ? -Math.min(1, (top - y) / edge) : y > bottom ? Math.min(1, (y - bottom) / edge) : 0;
   if (v) {
     const from = window.scrollY;
     window.scrollBy(0, Math.sign(v) * Math.ceil(Math.abs(v) * 14));
@@ -2891,7 +2829,9 @@ function endDrag(commit) {
   const d = dragState;
   if (!d || d.done) return;
   d.done = true;
+  eatClickUntil = Date.now() + 400;
   cancelAnimationFrame(d.raf);
+  if (!d.moved) commit = false;
   if (commit) d.indicator.parentNode.insertBefore(d.item, d.indicator);
   d.indicator.remove();
   d.item.classList.add('drop');
@@ -2980,7 +2920,6 @@ let settingsDays = [0,1,2,3,4,5,6];
 let settingsColor = 'green';
 
 function openHabitSettings(id) {
-  if (pairSelectId) { if (!pairLongPressFired) onPairTap(id); return; }
   settingsHabitId = id;
   const h = data.habits.find(x => x.id === id);
   document.getElementById('settings-name').value = h.name;
@@ -2999,6 +2938,13 @@ function openHabitSettings(id) {
   chainSel.innerHTML = '<option value="">無（獨立習慣）</option>' +
     (data.chains || []).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   chainSel.value = h.chain || '';
+  // 配對對象：已經和別人配對的會標出來
+  const pairSel = document.getElementById('settings-pair');
+  pairSel.innerHTML = '<option value="">無</option>' + data.habits.filter(x => x.id !== h.id).map(x => {
+    const other = x.pairedWith && x.pairedWith !== h.id && data.habits.find(y => y.id === x.pairedWith);
+    return `<option value="${x.id}">${x.name}${other ? `（目前和 ${other.name}）` : ''}</option>`;
+  }).join('');
+  pairSel.value = data.habits.some(x => x.id === h.pairedWith) ? h.pairedWith : '';
 
   // Name history
   const hist = document.getElementById('settings-name-history');
@@ -3025,6 +2971,7 @@ function openHabitSettings(id) {
   }
 
   openModal('habit-settings-modal');
+  document.querySelector('#habit-settings-modal .modal').scrollTop = 0;
   setTimeout(() => document.getElementById('settings-name').focus(), 350);
 }
 
@@ -3136,6 +3083,7 @@ function saveHabitSettings() {
   h.paused = document.getElementById('settings-paused').checked;
   h.resumeDate = h.paused ? (document.getElementById('settings-resumedate').value || null) : null;
   h.chain = document.getElementById('settings-chain').value || null;
+  setPair(h, document.getElementById('settings-pair').value);
   if (h.type === 'checklist') h.allowRepeat = document.getElementById('settings-cl-repeat').checked;
   saveData(data);
   closeModal('habit-settings-modal');
@@ -3160,9 +3108,14 @@ function confirmDelete() {
   closeModal('delete-modal');
   if (action) action();
 }
+function deleteFromSettings() {
+  closeModal('habit-settings-modal');
+  openDelete(settingsHabitId);
+}
 function openDelete(id) {
   const h = data.habits.find(x => x.id === id);
   askDelete('刪除習慣', h.name, '所有打卡紀錄也會一併刪除。', () => {
+    setPair(h, null);
     data.habits = data.habits.filter(x => x.id !== id);
     saveData(data);
     renderManage();
