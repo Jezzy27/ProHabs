@@ -2328,7 +2328,9 @@ function renderTodayCalendar() {
       const createdAt = h.nameHistory?.[0]?.changedAt;
       return !createdAt || createdAt <= dateStr;
     };
-    const scheduled = data.habits.filter(existedOnDate);
+    // 只算那天有排的（或那天有打卡的）；暫停沒有留下歷史，所以過去的日子不看暫停
+    const scheduled = data.habits.filter(h => h.records[dateStr] ||
+      (existedOnDate(h) && isScheduledOn(isToday ? h : { ...h, paused: false }, dateStr)));
     const done = scheduled.filter(h => h.records[dateStr]).length;
     const pct = scheduled.length > 0 ? done / scheduled.length : 0;
     const offset = CIRC * (1 - pct);
